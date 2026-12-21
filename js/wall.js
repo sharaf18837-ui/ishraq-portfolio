@@ -52,7 +52,7 @@
     $("#wcount").textContent = `${list.length} certificate${list.length === 1 ? "" : "s"}`;
     $("#wempty").hidden = list.length > 0; $("#wempty").textContent = "No certificates found.";
     $("#gallery").innerHTML = list.slice(0, shown).map((c) => `<button type="button" class="card cert" data-id="${esc(c.id)}">
-      <div class="thumb">${isPdf(c) ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" decoding="async" src="${esc(urlOf(c))}" alt="${esc(c.title)}">`}</div>
+      <div class="thumb protected-cert">${isPdf(c) ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" decoding="async" draggable="false" src="${esc(urlOf(c))}" alt="${esc(c.title)}">`}<span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>
       <div class="info"><b>${esc(c.title)}</b><small>${esc(c.organization || "")}${c.issue_date ? " · " + esc(c.issue_date) : ""}</small>
       <span class="tag">${esc(c.category)}</span>${c.featured ? ' <span class="star" title="Featured">★</span>' : ""}</div></button>`).join("");
     $("#wmore").hidden = list.length <= shown;
@@ -70,13 +70,16 @@
     const card = e.target.closest("[data-id]"); if (!card) return;
     const c = certs.find((x) => x.id === card.dataset.id); if (!c) return;
     const url = esc(urlOf(c));
-    $("#vBody").innerHTML = `${isPdf(c) ? '<div class="pdf-badge big">PDF</div>' : `<img src="${url}" alt="${esc(c.title)}">`}
+    $("#vBody").innerHTML = `${isPdf(c) ? `<div class="protected-cert pdf-preview"><iframe src="${url}#toolbar=0&navpanes=0" title="Certificate preview"></iframe><span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>` : `<div class="protected-cert image-preview"><img draggable="false" src="${url}" alt="${esc(c.title)}"><span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>`}
       <h3 class="h-display" style="margin:14px 0 4px;font-size:1.5rem">${esc(c.title)}</h3>
       <p class="muted" style="margin:0 0 8px">${esc(c.organization || "")}${c.issue_date ? " · " + esc(c.issue_date) : ""} · ${esc(c.category)}</p>
       ${c.description ? `<p class="prose">${esc(c.description)}</p>` : ""}
-      <a class="btn btn-primary btn-sm" href="${url}" target="_blank" rel="noopener">${isPdf(c) ? "Open PDF" : "Open full size"}</a>`;
+      <p class="muted" style="font-size:.8rem">Preview only · Please do not copy or redistribute.</p>`;
     viewer.showModal();
   });
+  // Discourage casual saving; browser/device screenshots cannot be reliably blocked.
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest(".protected-cert")) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => { if (e.target.closest(".protected-cert")) e.preventDefault(); });
   $("#vClose").addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
 
