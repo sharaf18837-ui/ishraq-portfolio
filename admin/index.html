@@ -1,1 +1,46 @@
-<!-- Admin folder placeholder -->
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Ishraq Sharaf Nafi</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+  <div class="ambient" aria-hidden="true"></div>
+  <main class="login-wrap" id="loginView" hidden>
+    <form class="card login-card" id="loginForm">
+      <p class="eyebrow">Admin</p>
+      <h1 class="h-display" style="font-size:2rem;margin:0 0 18px">Sign in</h1>
+      <div class="field"><label for="em">Email</label><input class="input" id="em" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="pw">Password</label><input class="input" id="pw" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit" style="width:100%">Sign in</button>
+      <p class="form-status" id="lm" role="status" aria-live="polite"></p>
+      <p style="margin:8px 0 0"><a class="muted" href="/">← Back to website</a></p>
+    </form>
+  </main>
+  <div id="appView" hidden>
+    <div class="topbar">
+      <b class="h-display" style="font-size:1.4rem">Admin</b>
+      <div class="row-actions"><a class="btn btn-sm" href="/" target="_blank" rel="noopener">View site ↗</a><button class="btn btn-sm" id="signOut" type="button">Sign out</button></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Admin sections"></nav>
+    <main class="admin-main" id="view"></main>
+  </div>
+  <dialog class="modal" id="modal"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/config.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin/admin.js"></script>
+</body>
+</html>
