@@ -75,6 +75,26 @@
     if (error) return say("#lm", "Wrong email or password.", false);
     gate();
   });
+  client.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") {
+      $("#loginView").hidden = false; $("#appView").hidden = true;
+      const form = $("#loginForm");
+      form.innerHTML = `<p class="eyebrow">Admin</p>
+        <h1 class="h-display" style="font-size:2rem;margin:0 0 18px">Set new password</h1>
+        <div class="field"><label for="newPw">New password</label><input class="input" id="newPw" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Update password</button>
+        <p class="form-status" id="lm" role="status" aria-live="polite"></p>`;
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const password = $("#newPw").value;
+        if (password.length < 8) return say("#lm", "Use at least 8 characters.", false);
+        const { error } = await client.auth.updateUser({ password });
+        if (error) return say("#lm", "Could not update password. " + error.message, false);
+        say("#lm", "Password updated. Signing you in…", true);
+        await gate();
+      };
+    }
+  });
   $("#forgotPassword").addEventListener("click", async () => {
     const email = $("#em").value.trim();
     if (!email) return say("#lm", "Enter your admin email first.", false);
