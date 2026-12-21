@@ -1,10 +1,14 @@
-const CACHE = "ishraq-portfolio-shell-v1";
-const SHELL = ["/", "/about", "/achievements", "/contact", "/experience", "/assets/favicon.svg", "/assets/pwa-icon.svg", "/manifest.webmanifest"];
+const CACHE = "ishraq-portfolio-shell-v2";
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Do not fail installation if an optional page or asset is unavailable.
+  event.waitUntil(self.skipWaiting());
 });
 self.addEventListener("activate", (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("ishraq-portfolio-shell-") && key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
 self.addEventListener("fetch", (event) => {
   const request = event.request;
@@ -12,19 +16,26 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/admin") || url.pathname.startsWith("/auth") || url.pathname === "/config.js") return;
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then((response) => {
-      if (response.ok) { const copy = response.clone(); caches.open(CACHE).then((cache) => cache.put(request, copy)); }
-      return response;
-    }).catch(() => caches.match(request).then((cached) => cached || caches.match("/"))));
+    event.respondWith(
+      fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
+        }
+        return response;
+      }).catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
+    );
     return;
   }
-  if (/\.(?:css|js|svg|webmanifest)$/.test(url.pathname)) {
-    event.respondWith(caches.match(request).then((cached) => {
-      const fresh = fetch(request).then((response) => {
-        if (response.ok) { const copy = response.clone(); caches.open(CACHE).then((cache) => cache.put(request, copy)); }
+  if (/\\.(?:css|js|svg|webmanifest)$/.test(url.pathname)) {
+    event.respondWith(
+      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
+        }
         return response;
-      });
-      return cached || fresh;
-    }));
+      }))
+    );
   }
 });
