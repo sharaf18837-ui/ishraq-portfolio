@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achievement Wall | Ishraq Sharaf Nafi</title>
+  <meta name="description" content="Certificates and awards of Ishraq Sharaf Nafi.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="/achievements">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Achievement Wall | Ishraq Sharaf Nafi">
+  <meta property="og:description" content="Certificates and awards of Ishraq Sharaf Nafi.">
+  <meta property="og:image" content="/assets/profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/sections.css">
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-label="Loading"><i></i></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+  <div class="preview-banner" id="previewBanner" hidden>Preview: this website is not published yet. Only you can see it.</div>
+  <main>
+<section class="page-head"><div class="container reveal"><p class="eyebrow">Achievement Wall</p><h1 class="h-display h-lg">Certificates &amp; awards</h1><p class="lead">Everything earned so far. Search, filter and open any certificate.</p></div></section>
+    <section class="section tight" id="awardsSec" hidden>
+      <div class="container"><h2 class="h-display" style="font-size:1.6rem;margin:0 0 16px">Awards &amp; recognitions</h2><div class="grid-cards" id="awards"></div></div>
+    </section>
+    <section class="section tight">
+      <div class="container">
+        <div class="cert-tools">
+          <div class="search-field"><label class="sr-only" for="wq">Search certificates</label><input class="input" id="wq" type="search" placeholder="Search certificates…"></div>
+          <div><label class="sr-only" for="wsort">Sort</label><select class="select input" id="wsort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+        </div>
+        <div class="chips filter-chips" id="wcats" role="group" aria-label="Category filter"></div>
+        <p class="muted" id="wcount" aria-live="polite" style="margin:14px 0"></p>
+        <div class="skeleton" id="wskel" style="height:220px"></div>
+        <div class="gallery grid" id="gallery"></div>
+        <p class="empty" id="wempty" hidden>No certificates found.</p>
+        <div class="gallery-foot"><button class="btn" id="wmore" type="button" hidden>Show more</button></div>
+      </div>
+    </section>
+    <dialog class="viewer" id="viewer" aria-label="Certificate">
+      <button class="icon-btn viewer-x" id="vClose" type="button" aria-label="Close">✕</button>
+      <div id="vBody"></div>
+    </dialog>
+  </main>
+  <div id="siteFooter"></div>
+  <button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">Please enable JavaScript to view this website.</p></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/config.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/site.js"></script>
+  <script src="/js/wall.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ishraq Sharaf Nafi | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Ishraq Sharaf Nafi: achievements, certificates, experience, education and more.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ishraq Sharaf Nafi | Portfolio">
+  <meta property="og:description" content="Personal portfolio of Ishraq Sharaf Nafi: achievements, certificates, experience, education and more.">
+  <meta property="og:image" content="/assets/profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/sections.css">
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-label="Loading"><i></i></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+  <div class="preview-banner" id="previewBanner" hidden>Preview: this website is not published yet. Only you can see it.</div>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Personal Portfolio</p>
+          <h1 class="h-display h-xl" id="hName"></h1>
+          <p class="role" id="hTagline"></p>
+          <p class="lead prose" id="hIntro"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="/achievements">Achievement Wall</a>
+            <a class="btn" href="/contact">Contact</a>
+          </div>
+        </div>
+        <div class="hero-photo"><div class="photo-frame"><img id="hPhoto" alt="Portrait" width="1024" height="1536" fetchpriority="high"></div></div>
+      </div>
+    </section>
+
+    <section class="section tight" id="statsSec">
+      <div class="container"><div class="stats-grid" id="stats"></div></div>
+    </section>
+
+    <section class="section tight">
+      <div class="container time-grid">
+        <div class="card clock-card reveal">
+          <h3>Dhaka time</h3>
+          <div class="clock" id="clock" aria-live="off">--:--:--</div>
+          <div class="today" id="today"></div>
+          <p class="muted" style="margin:18px 0 0;font-size:.85rem">Asia/Dhaka (UTC+6)</p>
+        </div>
+        <div class="card reveal" id="calCard">
+          <div class="cal-head">
+            <button class="icon-btn" id="calPrev" type="button" aria-label="Previous month">‹</button>
+            <b id="calTitle" aria-live="polite"></b>
+            <button class="icon-btn" id="calNext" type="button" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-grid cal-dow" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+          <div class="cal-grid" id="calDays"></div>
+          <div class="cal-foot"><p class="muted" id="calInfo" aria-live="polite">Tap a date.</p><button class="btn btn-sm" id="calToday" type="button">Today</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="featSec" hidden>
+      <div class="container">
+        <div class="sec-head reveal"><p class="eyebrow">Featured</p><h2 class="h-display h-lg">Featured achievements</h2></div>
+        <div class="grid-cards" id="featAch"></div>
+        <div class="grid-cards" id="featCert" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="container">
+        <div class="grid-cards" id="quick">
+          <a class="card link-card reveal" href="/achievements"><h3>Achievement Wall</h3><b>Certificates and awards →</b></a>
+          <a class="card link-card reveal" href="/experience"><h3>Experience</h3><b>Leadership, projects, volunteering →</b></a>
+          <a class="card link-card reveal" href="/about"><h3>About &amp; Education</h3><b>Background, skills and goals →</b></a>
+          <a class="card link-card reveal" href="/contact"><h3>Contact</h3><b>Get in touch →</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="siteFooter"></div>
+  <button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">Please enable JavaScript to view this website.</p></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/config.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/site.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

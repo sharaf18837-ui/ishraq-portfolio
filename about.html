@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About & Education | Ishraq Sharaf Nafi</title>
+  <meta name="description" content="Background, education, skills, interests and goals of Ishraq Sharaf Nafi.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="/about">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About & Education | Ishraq Sharaf Nafi">
+  <meta property="og:description" content="Background, education, skills, interests and goals of Ishraq Sharaf Nafi.">
+  <meta property="og:image" content="/assets/profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/sections.css">
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-label="Loading"><i></i></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+  <div class="preview-banner" id="previewBanner" hidden>Preview: this website is not published yet. Only you can see it.</div>
+  <main>
+<section class="page-head"><div class="container reveal"><p class="eyebrow">About</p><h1 class="h-display h-lg">About &amp; education</h1></div></section>
+    <section class="section tight">
+      <div class="container about-grid">
+        <div class="photo-frame about-photo"><img id="aPhoto" alt="Portrait" width="1024" height="1536"></div>
+        <div class="stack">
+          <div class="card reveal" id="bIntro"><h3>Introduction</h3><p class="prose" id="aIntro"></p></div>
+          <div class="card reveal" id="bAbout"><h3>About me</h3><p class="prose" id="aAbout"></p></div>
+          <div class="card reveal" id="bEdu"><h3>Education</h3><p class="prose" id="aEdu"></p></div>
+          <div class="card reveal" id="bSkills"><h3>Skills &amp; interests</h3><div class="chips" id="aSkills"></div><div class="chips" id="aInterests" style="margin-top:10px"></div></div>
+          <div class="card reveal" id="bGoals"><h3>Personal goals</h3><p class="prose" id="aGoals"></p></div>
+          <div class="card reveal" id="bAsp"><h3>Professional aspirations</h3><p class="prose" id="aAsp"></p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="siteFooter"></div>
+  <button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">Please enable JavaScript to view this website.</p></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="/config.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/site.js"></script>
+  <script src="/js/about.js"></script>
+</body>
+</html>
