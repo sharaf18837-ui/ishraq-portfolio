@@ -75,6 +75,17 @@
     if (error) return say("#lm", "Wrong email or password.", false);
     gate();
   });
+  $("#forgotPassword").addEventListener("click", async () => {
+    const email = $("#em").value.trim();
+    if (!email) return say("#lm", "Enter your admin email first.", false);
+    const btn = $("#forgotPassword"); btn.disabled = true;
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/admin/"
+    });
+    btn.disabled = false;
+    if (error) return say("#lm", "Could not send reset email. " + error.message, false);
+    say("#lm", "Password reset email sent. Check your inbox and spam folder.", true);
+  });
   $("#signOut").addEventListener("click", async () => { await client.auth.signOut(); location.reload(); });
   $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
   view().addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
