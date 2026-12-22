@@ -47,13 +47,13 @@
     const links = PAGES.filter(([, , , sk]) => !sk || !off(sk))
       .map(([href, label, key]) => `<li><a href="${href}"${key === pageKey ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`).join("");
     $("#siteHeader").innerHTML = `<header class="nav"><div class="container">
-      <a href="/" class="brand brand-logo" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="Ishraq Sharaf Nafi"></a>
+      <a href="/" class="brand brand-logo" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="Ishraq Sharaf Nafi"></a>
       <ul class="nav-links" id="navLinks">${links}</ul>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark theme">◐</button>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span class="bars"><i></i><i></i><i></i></span></button>
       </div></div></header>`;
-    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand brand-logo" href="/" aria-label="Back to home"><img src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="Ishraq Sharaf Nafi"></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
+    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand brand-logo" href="/" aria-label="Back to home"><img src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="Ishraq Sharaf Nafi"></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
     initTheme(); initMenu();
   }
 
@@ -63,12 +63,12 @@
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
     splash.innerHTML = `<div class="isn-splash-art" aria-hidden="true">
-      <svg class="isn-splash-trail" viewBox="0 0 600 520" preserveAspectRatio="none"><defs><linearGradient id="isnTrailGradient"><stop offset="0" stop-color="#5d0b1c"/><stop offset=".48" stop-color="#ff304f"/><stop offset="1" stop-color="#f7d6d7"/></linearGradient></defs><circle cx="300" cy="260" r="232"/></svg>
-      <img class="letter-i" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="letter-s" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="letter-n" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="logo-name" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <div class="isn-splash-glow"></div></div><div class="isn-progress" aria-hidden="true"><i></i></div>`;
+      <svg class="isn-splash-trail" viewBox="0 0 600 520" preserveAspectRatio="none"><defs><linearGradient id="isnTrailGradient"><stop offset="0" stop-color="#5d0b1c"/><stop offset=".48" stop-color="#ff304f"/><stop offset="1" stop-color="#f7d6d7"/></linearGradient></defs><path class="trail-draw" d="M300 20 C470 20 580 120 580 260 C580 405 455 500 300 500 C145 500 20 405 20 260 C20 120 130 20 300 20"/></svg>
+      <img class="letter-i" src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="" />
+      <img class="letter-s" src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="" />
+      <img class="letter-n" src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="" />
+      <img class="logo-name" src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="" />
+      <div class="isn-orbit"><i></i></div><div class="isn-splash-glow"></div></div><div class="isn-progress" aria-hidden="true"><i></i></div>`;
     document.body.appendChild(splash);
     window.setTimeout(() => {
       splash.classList.add("isn-splash-out");
