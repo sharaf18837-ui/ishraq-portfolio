@@ -119,3 +119,28 @@ create policy "admin storage" on storage.objects for all
 -- Replace YOUR_EMAIL with the email of your user in Authentication > Users:
 --   insert into admins(user_id) select id from auth.users where email='YOUR_EMAIL' on conflict do nothing;
 -- =====================================================================
+
+
+-- ---------- Privacy-friendly visitor analytics ----------
+-- Additive only: this does not modify existing portfolio data or storage.
+create table if not exists public.visitor_events(
+  id bigint generated always as identity primary key,
+  visitor_id text not null check (length(visitor_id) between 8 and 100),
+  page text not null check (length(page) between 1 and 80),
+  device text not null check (length(device) between 1 and 30),
+  browser text not null check (length(browser) between 1 and 30),
+  referrer text,
+  created_at timestamptz not null default now()
+);
+alter table public.visitor_events enable row level security;
+drop policy if exists "public can record visits" on public.visitor_events;
+create policy "public can record visits" on public.visitor_events
+  for insert to anon, authenticated with check (true);
+drop policy if exists "admins can read visits" on public.visitor_events;
+create policy "admins can read visits" on public.visitor_events
+  for select to authenticated using ((select public.is_admin()));
+grant insert on table public.visitor_events to anon, authenticated;
+grant select on table public.visitor_events to authenticated;
+grant usage, select on sequence public.visitor_events_id_seq to anon, authenticated;
+create index if not exists visitor_events_created_at_idx on public.visitor_events(created_at desc);
+create index if not exists visitor_events_visitor_id_idx on public.visitor_events(visitor_id);
