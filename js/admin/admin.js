@@ -11,7 +11,7 @@
   const BY_EXT = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", pdf: "application/pdf" };
   const MB = 1048576;
   const DEFAULT_STATS = [{ value: 4, suffix: "", label: "Event Wins" }, { value: 8, suffix: "", label: "Special Recognitions" }, { value: 70, suffix: "+", label: "Certificates" }];
-  const TABS = [["overview", "Overview"], ["certs", "Certificates"], ["exp", "Experience"], ["ach", "Achievements"], ["content", "Content"], ["display", "Stats & sections"], ["publish", "Publish"]];
+  const TABS = [["overview", "Overview"], ["certs", "Certificates"], ["exp", "Experience"], ["ach", "Achievements"], ["content", "Content"], ["display", "Stats & sections"], ["publish", "Publish"], ["visitors", "Visitors"]];
 
   const view = () => $("#view");
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2));
@@ -110,12 +110,48 @@
   $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
   view().addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
-  const PAGES = { overview, certs: certsPage, exp, ach, content, display, publish };
+  const PAGES = { overview, certs: certsPage, exp, ach, content, display, publish, visitors: visitorsPage };
   async function go(name) {
     document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
     view().innerHTML = '<div class="skeleton" style="height:120px"></div>';
     try { await PAGES[name](); } catch (err) { console.error(err); view().innerHTML = `<div class="card"><p class="form-status err">Could not load this page. ${esc(err?.message || "")}</p><button class="btn" data-go="${name}">Try again</button></div>`; }
     scrollTo(0, 0);
+  }
+
+  /* =============== VISITOR ANALYTICS =============== */
+  async function visitorsPage() {
+    const { data, error, count } = await client
+      .from("visitor_events")
+      .select("visitor_id,page,device,browser,referrer,created_at", { count: "exact" })
+      .order("created_at", { ascending: false })
+      .limit(250);
+    if (error) {
+      view().innerHTML = `<h1>Visitors</h1><div class="card"><p>Visitor analytics could not load.</p><p class="muted">The database table or its permissions may need attention.</p><p class="form-status err">${esc(error.message)}</p></div>`;
+      return;
+    }
+    const rows = data || [];
+    const unique = new Set(rows.map((r) => r.visitor_id)).size;
+    const countBy = (field) => Object.entries(rows.reduce((acc, row) => {
+      const key = row[field] || "Unknown";
+      acc[key] = (acc[key] || 0) + 1;
+      return acc;
+    }, {})).sort((a, b) => b[1] - a[1]);
+    const cards = (field) => countBy(field).map(([key, value]) =>
+      `<div class="card"><h3>${esc(key)}</h3><div class="num">${value}</div></div>`
+    ).join("");
+    view().innerHTML = `<h1>Visitors</h1>
+      <p class="muted">Privacy-friendly analytics. This dashboard stores a random browser ID, page, device type, browser and referrer domain—not names or exact location.</p>
+      <div class="stat-boxes">
+        <div class="card"><h3>Total page views</h3><div class="num">${count ?? rows.length}</div></div>
+        <div class="card"><h3>Unique browser IDs (latest 250)</h3><div class="num">${unique}</div></div>
+      </div>
+      <h2>Devices</h2><div class="stat-boxes">${cards("device") || '<p class="muted">No data yet.</p>'}</div>
+      <h2>Browsers</h2><div class="stat-boxes">${cards("browser") || '<p class="muted">No data yet.</p>'}</div>
+      <h2>Recent activity</h2>
+      <div class="card" style="overflow:auto"><table class="data-table">
+        <thead><tr><th>Time</th><th>Page</th><th>Device</th><th>Browser</th><th>Referrer</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr><td>${esc(new Date(r.created_at).toLocaleString())}</td><td>${esc(r.page)}</td><td>${esc(r.device)}</td><td>${esc(r.browser)}</td><td>${esc(r.referrer || "Direct")}</td></tr>`).join("") || '<tr><td colspan="5">No visits recorded yet.</td></tr>'}</tbody>
+      </table></div>`;
   }
 
   /* =============== OVERVIEW =============== */
