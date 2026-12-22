@@ -1,20 +1,23 @@
-/* Approved ISN identity: shared sharp logo asset for header, footer and opening. */
+/* Approved ISN identity and restrained cinematic reflections. */
 .brand-logo{display:flex;align-items:center;line-height:0;flex:none}
-.brand-logo img{display:block;width:clamp(74px,9vw,108px);height:62px;object-fit:contain;filter:drop-shadow(0 0 3px rgba(175,20,48,.24));animation:isn-brand-glow 7s ease-in-out infinite}
-.footer-brand img{width:112px;height:76px}
-@keyframes isn-brand-glow{0%,82%,100%{filter:drop-shadow(0 0 2px rgba(175,20,48,.2))}88%{filter:drop-shadow(0 0 8px rgba(205,24,54,.5))}94%{filter:drop-shadow(0 0 3px rgba(220,220,220,.3))}}
-.isn-splash{position:fixed;inset:0;z-index:9999;background:#030303;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease}
-.isn-splash img{width:min(76vw,470px);height:auto;max-height:62vh;object-fit:contain;animation:isn-reveal 1.35s cubic-bezier(.2,.75,.25,1) both;filter:drop-shadow(0 0 9px rgba(170,12,40,.24))}
-.isn-splash:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.08) 48%,rgba(208,24,55,.16) 51%,transparent 64%);transform:translateX(-120%);animation:isn-sweep 2.4s ease-in-out .25s both}
-.isn-progress{width:min(190px,48vw);height:2px;background:#21171a;overflow:hidden}
-.isn-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#57091b,#f06a7d,#b8b4b3);transform:translateX(-100%);animation:isn-line 2s ease forwards}
+.brand-logo img{display:block;width:clamp(82px,9vw,112px);height:64px;object-fit:contain;filter:drop-shadow(0 0 3px rgba(175,20,48,.22));animation:isn-brand-glow 8s ease-in-out infinite}
+.footer-brand img{width:116px;height:78px}
+@keyframes isn-brand-glow{0%,78%,100%{filter:drop-shadow(0 0 2px rgba(175,20,48,.16))}84%{filter:drop-shadow(0 0 7px rgba(205,24,54,.42))}90%{filter:drop-shadow(0 0 4px rgba(225,220,218,.28))}}
+.isn-splash{position:fixed;inset:0;z-index:9999;background:#030303;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:1;visibility:visible;transition:opacity .8s ease,visibility .8s ease}
+.isn-splash img{width:min(78vw,500px);height:auto;max-height:62vh;object-fit:contain;animation:isn-reveal 1.25s cubic-bezier(.2,.75,.25,1) both;filter:drop-shadow(0 0 8px rgba(170,12,40,.22))}
+.isn-splash:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.06) 48%,rgba(208,24,55,.13) 51%,transparent 64%);transform:translateX(-120%);animation:isn-sweep 2.2s ease-in-out .15s both}
+.isn-progress{width:min(170px,44vw);height:2px;background:#21171a;overflow:hidden}
+.isn-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#57091b,#f06a7d,#b8b4b3);transform:translateX(-100%);animation:isn-line 1.9s ease forwards}
 .isn-splash-out{opacity:0;visibility:hidden}
-@keyframes isn-reveal{from{opacity:0;transform:translateY(16px) scale(.96);filter:brightness(.55) drop-shadow(0 0 0 transparent)}to{opacity:1;transform:none;filter:brightness(1) drop-shadow(0 0 9px rgba(170,12,40,.24))}}
+@keyframes isn-reveal{from{opacity:0;transform:translateY(12px) scale(.97);filter:brightness(.62) drop-shadow(0 0 0 transparent)}to{opacity:1;transform:none;filter:brightness(1) drop-shadow(0 0 8px rgba(170,12,40,.22))}}
 @keyframes isn-sweep{to{transform:translateX(120%)}}
 @keyframes isn-line{to{transform:translateX(0)}}
-.photo-frame{position:relative;isolation:isolate}
-.photo-frame:before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:1px;background:conic-gradient(from 0deg,transparent 0 55%,rgba(180,20,48,.1) 62%,#bd2945 68%,rgba(226,220,218,.85) 71%,transparent 78% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:isn-frame-orbit 11s linear infinite;pointer-events:none;z-index:2}
-.photo-frame:after{content:"";position:absolute;inset:-12px;border-radius:calc(var(--radius-lg) + 10px);background:radial-gradient(ellipse at 80% 15%,rgba(178,18,46,.17),transparent 42%),radial-gradient(ellipse at 10% 85%,rgba(190,190,190,.09),transparent 42%);filter:blur(12px);z-index:-1;pointer-events:none}
-@keyframes isn-frame-orbit{to{transform:rotate(360deg)}}
-@media(max-width:560px){.brand-logo img{width:76px;height:54px}.footer-brand img{width:100px;height:68px}}
-@media(prefers-reduced-motion:reduce){.brand-logo img,.isn-splash img,.isn-splash:after,.isn-progress i,.photo-frame:before{animation:none!important}.isn-splash{display:none!important}}
+
+/* Light travels only around the portrait frame; the portrait image is untouched. */
+.photo-frame{position:relative;isolation:isolate;overflow:visible}
+.photo-frame:before{content:"";position:absolute;inset:-3px;border:1.5px solid transparent;border-radius:calc(var(--radius-lg) + 3px);background:linear-gradient(#080808,#080808) padding-box,linear-gradient(110deg,rgba(150,15,38,.18) 0%,transparent 27%,rgba(185,24,48,.2) 40%,#d02a48 49%,#eee5e2 53%,rgba(185,24,48,.16) 60%,transparent 76%,rgba(150,15,38,.18) 100%) border-box;background-size:100% 100%,260% 260%;background-position:center,0% 50%;animation:isn-edge-sweep 8s ease-in-out infinite;pointer-events:none;z-index:3}
+.photo-frame:after{content:"";position:absolute;inset:-15px;border-radius:calc(var(--radius-lg) + 14px);background:radial-gradient(ellipse at 82% 14%,rgba(190,20,48,.22),transparent 40%),radial-gradient(ellipse at 12% 86%,rgba(205,200,198,.12),transparent 42%);filter:blur(13px);z-index:-1;pointer-events:none;animation:isn-ambient 7s ease-in-out infinite}
+@keyframes isn-edge-sweep{0%,100%{background-position:center,0% 50%;filter:brightness(.9)}50%{background-position:center,100% 50%;filter:brightness(1.18)}}
+@keyframes isn-ambient{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:560px){.brand-logo img{width:80px;height:56px}.footer-brand img{width:104px;height:70px}.photo-frame:before{inset:-2px}}
+@media(prefers-reduced-motion:reduce){.brand-logo img,.isn-splash img,.isn-splash:after,.isn-progress i,.photo-frame:before,.photo-frame:after{animation:none!important}.isn-splash{display:none!important}}
