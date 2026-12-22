@@ -8,15 +8,15 @@
 .isn-splash{position:fixed;inset:0;z-index:9999;background:#030303;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease;overflow:hidden}
 .isn-splash-art{position:relative;width:min(82vw,560px);aspect-ratio:983/861;isolation:isolate}
 .isn-splash-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;opacity:0;filter:drop-shadow(0 0 0 rgba(230,20,55,0))}
-.isn-splash-art .letter-i{clip-path:inset(20% 63% 39% 20%);animation:isn-letter-in .75s ease 1.45s both}
-.isn-splash-art .letter-s{clip-path:inset(19% 34% 39% 34%);animation:isn-letter-in .8s ease 1.9s both}
-.isn-splash-art .letter-n{clip-path:inset(20% 19% 39% 55%);animation:isn-letter-in .8s ease 2.35s both}
-.isn-splash-art .logo-name{clip-path:inset(67% 5% 18% 5%);animation:isn-name-in 1s ease 3.05s both}
+.isn-splash-art .letter-i{clip-path:inset(20% 63% 39% 20%);animation:isn-letter-in .75s ease 2.35s both}
+.isn-splash-art .letter-s{clip-path:inset(19% 34% 39% 34%);animation:isn-letter-in .8s ease 2.8s both}
+.isn-splash-art .letter-n{clip-path:inset(20% 19% 39% 55%);animation:isn-letter-in .8s ease 3.25s both}
+.isn-splash-art .logo-name{clip-path:inset(67% 5% 18% 5%);animation:isn-name-in 1s ease 4.15s both}
 .isn-splash-trail{position:absolute;inset:2% 8% 14%;width:84%;height:84%;overflow:visible;pointer-events:none}
 .isn-splash-trail .trail-draw{fill:none;stroke:url(#isnTrailGradient);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:2200;stroke-dashoffset:2200;animation:isn-trail-draw 2.2s cubic-bezier(.4,0,.2,1) .1s forwards}
-.isn-orbit{position:absolute;inset:7%;border:1px solid rgba(230,40,65,.42);border-left-color:transparent;border-bottom-color:rgba(230,40,65,.18);border-radius:50%;animation:isn-orbit-spin 5s linear 1.8s infinite;pointer-events:none}
+.isn-orbit{position:absolute;inset:7%;border:1px solid rgba(230,40,65,.42);border-left-color:transparent;border-bottom-color:rgba(230,40,65,.18);border-radius:50%;animation:isn-orbit-spin 3.7s linear 2.3s 1;pointer-events:none}
 .isn-orbit i{position:absolute;right:8%;top:17%;width:7px;height:7px;border-radius:50%;background:#ff344f;box-shadow:0 0 12px 4px rgba(255,35,65,.8)}
-.isn-splash-glow{position:absolute;inset:15%;border-radius:50%;pointer-events:none;opacity:0;animation:isn-final-glow 1.5s ease 4s forwards}
+.isn-splash-glow{position:absolute;inset:15%;border-radius:50%;pointer-events:none;opacity:0;animation:isn-final-glow .8s ease 5.15s forwards}
 .isn-progress{width:min(170px,44vw);height:2px;background:#21171a;overflow:hidden}
 .isn-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#57091b,#f06a7d,#d9d5d3);transform:translateX(-100%);animation:isn-line 3.2s ease forwards}
 .isn-splash-out{opacity:0;visibility:hidden}
@@ -34,4 +34,4 @@
 @keyframes isn-edge-sweep{0%,100%{background-position:0% 50%;filter:brightness(.88)}50%{background-position:100% 50%;filter:brightness(1.2)}}
 @keyframes isn-ambient{0%,100%{opacity:.48}50%{opacity:.95}}
 @media(max-width:560px){.brand-logo img{width:82px;height:78px}.footer-brand img{width:116px;height:78px}.photo-frame:before{inset:-2px}}
-@media(prefers-reduced-motion:reduce){.brand-logo img,.brand-logo:after,.photo-frame:before,.photo-frame:after{animation:none!important}.isn-splash img,.isn-splash:after,.isn-progress i{animation:none!important}.isn-splash{transition:none!important}.isn-splash-out{visibility:hidden!important;opacity:0!important}}
+@media(prefers-reduced-motion:reduce){.brand-logo img,.brand-logo:after,.photo-frame:before,.photo-frame:after{animation:none!important}.isn-splash img{animation:none!important;opacity:1!important;filter:none!important}.isn-splash-trail .trail-draw{animation:none!important;stroke-dashoffset:0}.isn-orbit{animation:none!important}.isn-splash-glow{animation:none!important;opacity:1!important;box-shadow:0 0 38px 8px rgba(190,20,48,.14)}.isn-progress i{animation:none!important;transform:none!important}.isn-splash{transition:none!important}.isn-splash-out{visibility:hidden!important;opacity:0!important}}
