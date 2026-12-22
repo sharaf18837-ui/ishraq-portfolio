@@ -2,6 +2,26 @@
 (function () {
   const { $, initTheme, initMenu, initReveal, initToTop } = window.UI;
   const { client, configured, esc } = window.DB;
+
+  // Never leave visitors behind an infinite loading screen on slow mobile networks.
+  const startupFailsafe = window.setTimeout(() => {
+    document.querySelector("#loader")?.classList.add("done");
+    document.querySelector(".isn-splash")?.remove();
+    const name = document.querySelector("#hName");
+    if (name && !name.textContent.trim()) {
+      name.textContent = "Portfolio temporarily unavailable";
+      const intro = document.querySelector("#hIntro");
+      if (intro) intro.textContent = "The page is taking longer than expected to load. Please refresh or try again shortly.";
+    }
+  }, 12000);
+  window.addEventListener("error", () => {
+    document.querySelector("#loader")?.classList.add("done");
+    document.querySelector(".isn-splash")?.remove();
+  });
+  window.addEventListener("unhandledrejection", () => {
+    document.querySelector("#loader")?.classList.add("done");
+    document.querySelector(".isn-splash")?.remove();
+  });
   const brandStyles = document.createElement("link");
   brandStyles.rel = "stylesheet";
   brandStyles.href = "/css/brand.css?v=20261222-motion3";
@@ -76,7 +96,19 @@
   async function boot(pageKey, sectionKey) {
     initTheme(); initToTop();
     if (!configured) { fullPage("Setup needed", "Open config.js and paste your Supabase URL and anon key. See README.md."); return null; }
-    const { data: s, error } = await client.from("site_settings").select("*").eq("id", 1).maybeSingle();
+    let result;
+    try {
+      result = await Promise.race([
+        client.from("site_settings").select("*").eq("id", 1).maybeSingle(),
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Site settings request timed out")), 8000))
+      ]);
+    } catch (err) {
+      console.error("Portfolio startup failed:", err);
+      fullPage("Connection taking too long", "Please check your internet connection and refresh this page.");
+      ready();
+      return null;
+    }
+    const { data: s, error } = result;
     if (error) { console.error(error); fullPage("Something went wrong", "The site could not load. Please refresh in a moment."); return null; }
     if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); return null; }
     buildChrome(s, pageKey);
@@ -92,6 +124,6 @@
     return s;
   }
 
-  function ready() { initReveal(); $("#loader")?.classList.add("done"); }
+  function ready() { window.clearTimeout(startupFailsafe); initReveal(); $("#loader")?.classList.add("done"); }
   window.Site = { boot, ready };
 })();
