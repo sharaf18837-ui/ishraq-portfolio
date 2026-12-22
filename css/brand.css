@@ -1,18 +1,19 @@
-/* Wave-only motion: preserve the approved logo artwork and proportions. */
+/* Original ISN ribbon highlight. The logo raster underneath is never reshaped. */
 .brand-logo{display:flex;align-items:center;line-height:0;flex:none;position:relative;overflow:visible}
 .brand-logo img{display:block;width:92px;height:86px;object-fit:contain;background:transparent;mix-blend-mode:normal;animation:isn-logo-glow 6.5s ease-in-out infinite}
 .brand-wave{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.brand-wave path{fill:none;stroke:#ff526a;stroke-width:3.8;stroke-linecap:round;stroke-dasharray:22 430;stroke-dashoffset:454;filter:drop-shadow(0 0 4px rgba(255,35,65,.9));animation:isn-wave-travel 3.6s ease-in-out infinite}
+.brand-wave path{fill:none;stroke:#fff0f0;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:150 850;stroke-dashoffset:1000;filter:drop-shadow(0 0 3px rgba(255,35,65,.95));animation:isn-ribbon-sweep 3.1s linear infinite}
 .footer-brand img{width:136px;height:90px;object-fit:contain}
-@keyframes isn-logo-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(180,20,48,.2))}50%{filter:drop-shadow(0 0 5px rgba(205,30,58,.28)}}
-@keyframes isn-wave-travel{0%{stroke-dashoffset:454;opacity:0}12%{opacity:1}80%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes isn-logo-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(180,20,48,.2))}50%{filter:drop-shadow(0 0 5px rgba(205,30,58,.28))}}
+@keyframes isn-ribbon-sweep{0%{stroke-dashoffset:1000;opacity:0}8%{opacity:1}92%{opacity:1}100%{stroke-dashoffset:-1000;opacity:0}}
 .isn-splash{position:fixed;inset:0;z-index:9999;background:#030303;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease;overflow:hidden}
 .isn-splash-art{position:relative;width:min(88vw,600px);aspect-ratio:1/1;isolation:isolate}
 .isn-splash-art .isn-master-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
 .isn-wave{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.isn-wave path{fill:none;stroke:url(#isnWaveLight);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:24 430;stroke-dashoffset:454;filter:drop-shadow(0 0 5px rgba(255,35,65,.95));animation:isn-wave-travel 3.6s cubic-bezier(.35,0,.2,1) .35s infinite}
+.isn-wave path{fill:none;stroke:url(#isnWaveLight);stroke-width:5;stroke-linecap:round;stroke-dasharray:150 850;stroke-dashoffset:1000;filter:drop-shadow(0 0 5px rgba(255,35,65,.95));animation:isn-ribbon-sweep 3.1s linear .15s infinite}
 .isn-splash-out{opacity:0;visibility:hidden}
-@media(prefers-reduced-motion:reduce){.brand-logo img,.brand-wave path,.isn-wave path,.photo-frame:before,.photo-frame:after{animation:none!important}.isn-splash{transition:none!important}.isn-splash-out{visibility:hidden!important;opacity:0!important}}
+@media(prefers-reduced-motion:reduce){.brand-logo img,.brand-wave path,.isn-wave path{animation:none!important}.isn-splash{transition:none!important}.isn-splash-out{visibility:hidden!important;opacity:0!important}}
+
 /* Portrait stays pixel-identical: reflections are rendered on the surrounding frame only. */
 .photo-frame{position:relative;isolation:isolate;overflow:visible;z-index:0;box-shadow:0 0 0 1px rgba(180,20,48,.12),0 0 24px rgba(150,12,35,.08)}
 .photo-frame img{position:relative;z-index:1;display:block;width:100%;height:auto;opacity:1;visibility:visible}
