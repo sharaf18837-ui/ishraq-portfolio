@@ -47,13 +47,13 @@
     const links = PAGES.filter(([, , , sk]) => !sk || !off(sk))
       .map(([href, label, key]) => `<li><a href="${href}"${key === pageKey ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`).join("");
     $("#siteHeader").innerHTML = `<header class="nav"><div class="container">
-      <a href="/" class="brand brand-logo" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="Ishraq Sharaf Nafi"><svg class="brand-wave" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1000" d="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326"/></svg></a>
+      <a href="/" class="brand brand-logo" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="Ishraq Sharaf Nafi"><svg class="brand-wave" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326"><animate attributeName="d" dur="3.8s" repeatCount="indefinite" values="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326;M238 168 C258 184 290 210 327 222 C377 242 423 255 465 284 C486 300 502 316 519 326;M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326" keyTimes="0;0.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/></path></svg></a>
       <ul class="nav-links" id="navLinks">${links}</ul>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark theme">◐</button>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span class="bars"><i></i><i></i><i></i></span></button>
       </div></div></header>`;
-    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand brand-logo" href="/" aria-label="Back to home"><img src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="Ishraq Sharaf Nafi"><svg class="brand-wave" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path pathLength="1000" d="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326"/></svg></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
+    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand brand-logo" href="/" aria-label="Back to home"><img src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="Ishraq Sharaf Nafi"><svg class="brand-wave" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326"><animate attributeName="d" dur="3.8s" repeatCount="indefinite" values="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326;M238 168 C258 184 290 210 327 222 C377 242 423 255 465 284 C486 300 502 316 519 326;M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326" keyTimes="0;0.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/></path></svg></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
     initTheme(); initMenu();
   }
 
@@ -64,7 +64,7 @@
     splash.setAttribute("role", "presentation");
     splash.innerHTML = `<div class="isn-splash-art" aria-hidden="true">
       <img class="isn-master-logo" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <svg class="isn-wave" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="isnWaveLight"><stop offset="0" stop-color="#9d1830"/><stop offset=".5" stop-color="#fff4f2"/><stop offset="1" stop-color="#ff3856"/></linearGradient></defs><path pathLength="1000" d="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326"/></svg>
+      <svg class="isn-wave" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326"><animate attributeName="d" dur="3.8s" repeatCount="indefinite" values="M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326;M238 168 C258 184 290 210 327 222 C377 242 423 255 465 284 C486 300 502 316 519 326;M238 168 C258 190 290 202 327 216 C377 235 423 263 465 292 C486 307 502 320 519 326" keyTimes="0;0.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/></path></svg>
     </div>`;
     document.body.appendChild(splash);
     window.setTimeout(() => {
