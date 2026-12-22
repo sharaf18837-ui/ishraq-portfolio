@@ -62,12 +62,18 @@
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
-    splash.innerHTML = `<img src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" /><div class="isn-progress" aria-hidden="true"><i></i></div>`;
+    splash.innerHTML = `<div class="isn-splash-art" aria-hidden="true">
+      <svg class="isn-splash-trail" viewBox="0 0 600 520" preserveAspectRatio="none"><defs><linearGradient id="isnTrailGradient"><stop offset="0" stop-color="#5d0b1c"/><stop offset=".48" stop-color="#ff304f"/><stop offset="1" stop-color="#f7d6d7"/></linearGradient></defs><circle cx="300" cy="260" r="232"/></svg>
+      <img class="letter-i" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
+      <img class="letter-s" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
+      <img class="letter-n" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
+      <img class="logo-name" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
+      <div class="isn-splash-glow"></div></div><div class="isn-progress" aria-hidden="true"><i></i></div>`;
     document.body.appendChild(splash);
     window.setTimeout(() => {
       splash.classList.add("isn-splash-out");
       window.setTimeout(() => splash.remove(), 950);
-    }, 2350);
+    }, 3900);
   }
 
   async function trackVisit(pageKey) {
