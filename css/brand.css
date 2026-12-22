@@ -19,7 +19,9 @@
 .isn-splash-glow{position:absolute;inset:15%;border-radius:50%;pointer-events:none;opacity:0;animation:isn-final-glow .8s ease 5.15s forwards}
 .isn-progress{width:min(170px,44vw);height:2px;background:#21171a;overflow:hidden}
 .isn-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#57091b,#f06a7d,#d9d5d3);transform:translateX(-100%);animation:isn-line 3.2s ease forwards}
-.isn-opening-video{display:block;width:min(88vw,720px);max-height:72vh;object-fit:contain;background:transparent;outline:0}
+.isn-opening-video{display:block;width:min(72vw,460px);height:min(72vw,460px);max-height:56svh;aspect-ratio:1/1;object-fit:contain;background:transparent;outline:0;flex:0 1 auto;transform:translateZ(0)}
+@media(max-width:600px){.isn-opening-video{width:min(78vw,340px);height:min(78vw,340px);max-height:48svh}}
+@media(min-width:1200px){.isn-opening-video{width:420px;height:420px;max-height:54vh}}
 .isn-opening-fallback{width:min(58vw,270px);height:auto;object-fit:contain}
 .isn-splash-out{opacity:0;visibility:hidden}
 @keyframes isn-letter-in{from{opacity:0;transform:translateY(8px);filter:brightness(.4)}to{opacity:1;transform:none;filter:brightness(1)}}
