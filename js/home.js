@@ -2,7 +2,8 @@
 (async function () {
   const { $, initCounters } = window.UI;
   const { client, esc, photoUrl, fileUrl } = window.DB;
-  const s = await Site.boot("home");
+  let s;
+  try { s = await Site.boot("home"); } catch (err) { console.error("Home startup failed:", err); document.querySelector("#loader")?.classList.add("done"); return; }
   if (!s) return;
   const sec = s.sections || {};
 
@@ -24,12 +25,21 @@
   });
 
   /* ---- Data (one round trip each, in parallel) ---- */
-  const [countRes, datesRes, achRes, certRes] = await Promise.all([
-    client.from("certificates").select("id", { count: "exact", head: true }),
-    client.from("certificates").select("id,title,issue_date").not("issue_date", "is", null),
-    client.from("achievements").select("*").eq("featured", true).order("created_at", { ascending: false }).limit(6),
-    client.from("certificates").select("*").eq("featured", true).order("created_at", { ascending: false }).limit(6)
-  ]);
+  let countRes = { count: 0 }, datesRes = { data: [] }, achRes = { data: [] }, certRes = { data: [] };
+  try {
+    const results = await Promise.race([
+      Promise.all([
+        client.from("certificates").select("id", { count: "exact", head: true }),
+        client.from("certificates").select("id,title,issue_date").not("issue_date", "is", null),
+        client.from("achievements").select("*").eq("featured", true).order("created_at", { ascending: false }).limit(6),
+        client.from("certificates").select("*").eq("featured", true).order("created_at", { ascending: false }).limit(6)
+      ]),
+      new Promise((_, reject) => window.setTimeout(() => reject(new Error("Portfolio content request timed out")), 9000))
+    ]);
+    [countRes, datesRes, achRes, certRes] = results;
+  } catch (err) {
+    console.warn("Optional portfolio content unavailable:", err);
+  }
   const certCount = countRes.count ?? 0;
 
   /* ---- Statistics: stored list; a row marked "auto" shows the real certificate count ---- */
@@ -111,4 +121,4 @@
   $("#featSec").hidden = !(featAch.length || featCert.length);
 
   Site.ready();
-})();
+})().catch((err) => { console.error("Home page failed:", err); document.querySelector("#loader")?.classList.add("done"); document.querySelector(".isn-splash")?.remove(); });
