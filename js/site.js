@@ -63,17 +63,15 @@
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
     splash.innerHTML = `<div class="isn-splash-art" aria-hidden="true">
-      <svg class="isn-splash-trail" viewBox="0 0 600 520" preserveAspectRatio="none"><defs><linearGradient id="isnTrailGradient"><stop offset="0" stop-color="#5d0b1c"/><stop offset=".48" stop-color="#ff304f"/><stop offset="1" stop-color="#f7d6d7"/></linearGradient></defs><path class="trail-draw" d="M300 20 C470 20 580 120 580 260 C580 405 455 500 300 500 C145 500 20 405 20 260 C20 120 130 20 300 20"/></svg>
-      <img class="letter-i" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="letter-s" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="letter-n" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="logo-name" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
+      <div class="isn-ambient"></div>
+      <svg class="isn-splash-trail" viewBox="0 0 600 520" preserveAspectRatio="none"><defs><linearGradient id="isnTrailGradient"><stop offset="0" stop-color="#5d0b1c"/><stop offset=".48" stop-color="#ff304f"/><stop offset="1" stop-color="#f7d6d7"/></linearGradient></defs><path class="trail-draw" d="M300 20 C470 20 580 120 580 260 C580 405 455 500 300 500 C145 500 20 405 20 260 C20 120 130 20 300 20"/><circle class="trail-particle" r="4"><animateMotion dur="2.45s" begin=".12s" fill="freeze" path="M300 20 C470 20 580 120 580 260 C580 405 455 500 300 500 C145 500 20 405 20 260 C20 120 130 20 300 20"/></circle></svg>
+      <img class="isn-master-logo" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
       <div class="isn-orbit"><i></i></div><div class="isn-splash-glow"></div></div><div class="isn-progress" aria-hidden="true"><i></i></div>`;
     document.body.appendChild(splash);
     window.setTimeout(() => {
       splash.classList.add("isn-splash-out");
       window.setTimeout(() => splash.remove(), 950);
-    }, 6100);
+    }, 7200);
   }
 
   async function trackVisit(pageKey) {
