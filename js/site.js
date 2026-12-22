@@ -24,7 +24,7 @@
   });
   const brandStyles = document.createElement("link");
   brandStyles.rel = "stylesheet";
-  brandStyles.href = "/css/brand.css?v=20261222-approved-logo";
+  brandStyles.href = "/css/brand.css?v=20261222-responsive-video2";
   document.head.appendChild(brandStyles);
 
   const PAGES = [
