@@ -4,7 +4,7 @@
   const { client, configured, esc } = window.DB;
   const brandStyles = document.createElement("link");
   brandStyles.rel = "stylesheet";
-  brandStyles.href = "/css/brand.css?v=20261222-photo2";
+  brandStyles.href = "/css/brand.css?v=20261222-motion3";
   document.head.appendChild(brandStyles);
 
   const PAGES = [
