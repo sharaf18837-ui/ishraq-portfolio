@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 955 865"><image width="955" height="865" xlink:href="data:image/webp;base64,UklGRhYqAABXRUJQVlA4IBoqAACwkwCdASoAAwABPpE0l0kkIqIhJQAAwAABAA=="/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 660" role="img" aria-labelledby="title desc">
+<title id="title">Ishraq Sharaf Nafi ISN emblem</title><desc id="desc">Metallic silver ISN monogram with a crimson ribbon S, compass star, orbital rings and an open book.</desc>
+<defs>
+ <linearGradient id="silver" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff7f0"/><stop offset=".32" stop-color="#aaa5a2"/><stop offset=".55" stop-color="#f4e8e2"/><stop offset="1" stop-color="#817b7a"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb1b3"/><stop offset=".24" stop-color="#ed314c"/><stop offset=".58" stop-color="#8c0b24"/><stop offset=".82" stop-color="#f04458"/><stop offset="1" stop-color="#4d0717"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#e21b3d" stop-opacity=".28"/><stop offset="1" stop-color="#e21b3d" stop-opacity="0"/></radialGradient>
+ <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="360" cy="300" rx="285" ry="260" fill="url(#glow)" filter="url(#soft)"/>
+<path d="M88 330A272 272 0 1 1 626 330A272 272 0 0 1 88 330" fill="none" stroke="#9b142b" stroke-width="2" opacity=".65"/>
+<path d="M125 330A235 235 0 1 1 595 330" fill="none" stroke="url(#silver)" stroke-width="1.4" opacity=".48"/>
+<path d="M95 475H625" stroke="url(#red)" stroke-width="1.6" opacity=".9"/>
+<path d="M360 72V505" stroke="url(#red)" stroke-width="1.5" opacity=".9"/>
+<path d="M360 46L366 145L360 162L354 145Z M360 46L366 145L360 162L354 145Z" fill="url(#silver)"/>
+<path d="M360 150L373 190L414 196L373 202L360 243L347 202L306 196L347 190Z" fill="url(#red)" stroke="#f8b8b8" stroke-width="1.2"/>
+<path d="M360 468L368 494L360 520L352 494Z" fill="url(#red)"/>
+<text x="245" y="380" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="245" fill="url(#silver)" stroke="#f3e6df" stroke-width="1.2">I</text>
+<text x="476" y="380" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="245" fill="url(#silver)" stroke="#f3e6df" stroke-width="1.2">N</text>
+<path d="M310 192C270 165 226 194 230 231C234 268 294 278 365 303C430 326 490 370 548 409C584 434 614 435 636 415C599 460 552 462 509 438C448 405 395 359 331 339C268 319 207 304 195 258C181 207 237 156 295 175C310 180 321 186 331 197" fill="url(#red)" stroke="#ffb9bd" stroke-width="2"/>
+<path d="M312 194C275 172 239 192 239 222C240 254 303 268 370 294" fill="none" stroke="#ffd0d0" stroke-width="2" opacity=".8"/>
+<path d="M360 475V550" stroke="#a81731" stroke-width="1.2"/>
+<text x="360" y="545" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="36" letter-spacing="10" fill="url(#silver)">ISHRAQ SHARAF NAFI</text>
+<path d="M100 574H294M426 574H620" stroke="url(#silver)" stroke-width="1.8"/>
+<path d="M360 562C339 548 320 551 302 562C324 560 340 568 360 581C380 568 396 560 418 562C400 551 381 548 360 562Z" fill="url(#silver)" stroke="#d8c8c3" stroke-width="1.2"/>
+<path d="M360 562V584M302 562L360 581L418 562" fill="none" stroke="#8d172b" stroke-width="1.2"/>
+<path d="M90 330l8 -4l-8 -4l-8 4zM630 330l8 -4l-8 -4l-8 4z" fill="#e9d9d4"/>
+</svg>
