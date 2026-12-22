@@ -27,7 +27,7 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
-  if (/\\.(?:css|js|svg|webmanifest|webp)$/.test(url.pathname)) {
+  if (/\.(?:css|js|svg|webmanifest|webp)$/.test(url.pathname)) {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request).then((response) => {
         if (response.ok) {
