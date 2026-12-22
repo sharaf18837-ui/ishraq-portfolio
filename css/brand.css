@@ -1,11 +1,11 @@
 /* Approved ISN identity and restrained cinematic reflections. */
 .brand-logo{display:flex;align-items:center;line-height:0;flex:none;position:relative;isolation:isolate}
-.brand-logo img{display:block;width:clamp(82px,9vw,112px);height:64px;object-fit:contain;filter:none;animation:none;transform:none;backface-visibility:visible}
+.brand-logo img{display:block;width:132px;height:88px;object-fit:contain;mix-blend-mode:screen;filter:none;animation:none;transform:none;backface-visibility:visible}
 .brand-logo:after{content:"";position:absolute;inset:3px 0;pointer-events:none;background:linear-gradient(108deg,transparent 35%,rgba(255,255,255,.16) 48%,rgba(210,25,55,.14) 52%,transparent 65%);background-size:220% 100%;background-position:180% 0;animation:isn-logo-reflection 9s ease-in-out infinite;mix-blend-mode:screen}
-.footer-brand img{width:116px;height:78px}
+.footer-brand img{width:136px;height:90px;mix-blend-mode:screen}
 @keyframes isn-logo-reflection{0%,72%,100%{background-position:180% 0;opacity:0}78%{opacity:.7}90%{background-position:-80% 0;opacity:.5}}
 .isn-splash{position:fixed;inset:0;z-index:9999;background:#030303;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:1;visibility:visible;transition:opacity .8s ease,visibility .8s ease}
-.isn-splash img{width:min(78vw,500px);height:auto;max-height:62vh;object-fit:contain;animation:none;filter:none;transform:none;backface-visibility:visible}
+.isn-splash img{width:min(82vw,560px);height:auto;max-height:66vh;object-fit:contain;mix-blend-mode:screen;animation:none;filter:none;transform:none;backface-visibility:visible}
 .isn-splash:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.06) 48%,rgba(208,24,55,.13) 51%,transparent 64%);transform:translateX(-120%);animation:isn-sweep 2.2s ease-in-out .15s both}
 .isn-progress{width:min(170px,44vw);height:2px;background:#21171a;overflow:hidden}
 .isn-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#57091b,#f06a7d,#b8b4b3);transform:translateX(-100%);animation:isn-line 1.9s ease forwards}
@@ -15,9 +15,10 @@
 
 /* Light travels only around the portrait frame; the portrait image is untouched. */
 .photo-frame{position:relative;isolation:isolate;overflow:visible}
-.photo-frame:before{content:"";position:absolute;inset:-3px;border:1.5px solid transparent;border-radius:calc(var(--radius-lg) + 3px);background:linear-gradient(#080808,#080808) padding-box,linear-gradient(110deg,rgba(150,15,38,.18) 0%,transparent 27%,rgba(185,24,48,.2) 40%,#d02a48 49%,#eee5e2 53%,rgba(185,24,48,.16) 60%,transparent 76%,rgba(150,15,38,.18) 100%) border-box;background-size:100% 100%,260% 260%;background-position:center,0% 50%;animation:isn-edge-sweep 8s ease-in-out infinite;pointer-events:none;z-index:3}
+.photo-frame img{position:relative;z-index:1;display:block;width:100%;height:auto;opacity:1;visibility:visible}
+.photo-frame:before{content:"";position:absolute;inset:-3px;border:1.5px solid transparent;border-radius:calc(var(--radius-lg) + 3px);background:linear-gradient(110deg,rgba(150,15,38,.18) 0%,transparent 27%,rgba(185,24,48,.2) 40%,#d02a48 49%,#eee5e2 53%,rgba(185,24,48,.16) 60%,transparent 76%,rgba(150,15,38,.18) 100%) border-box;background-size:260% 260%;background-position:0% 50%;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:isn-edge-sweep 8s ease-in-out infinite;pointer-events:none;z-index:3}
 .photo-frame:after{content:"";position:absolute;inset:-15px;border-radius:calc(var(--radius-lg) + 14px);background:radial-gradient(ellipse at 82% 14%,rgba(190,20,48,.22),transparent 40%),radial-gradient(ellipse at 12% 86%,rgba(205,200,198,.12),transparent 42%);filter:blur(13px);z-index:-1;pointer-events:none;animation:isn-ambient 7s ease-in-out infinite}
 @keyframes isn-edge-sweep{0%,100%{background-position:center,0% 50%;filter:brightness(.9)}50%{background-position:center,100% 50%;filter:brightness(1.18)}}
 @keyframes isn-ambient{0%,100%{opacity:.55}50%{opacity:1}}
-@media(max-width:560px){.brand-logo img{width:80px;height:56px}.footer-brand img{width:104px;height:70px}.photo-frame:before{inset:-2px}}
+@media(max-width:560px){.brand-logo img{width:116px;height:78px}.footer-brand img{width:116px;height:78px}.photo-frame:before{inset:-2px}}
 @media(prefers-reduced-motion:reduce){.brand-logo:after,.brand-logo img,.isn-splash img,.isn-splash:after,.isn-progress i,.photo-frame:before,.photo-frame:after{animation:none!important}.isn-splash{display:none!important}}
