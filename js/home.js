@@ -10,8 +10,18 @@
   $("#hName").textContent = s.name || "";
   $("#hTagline").textContent = s.tagline || "";
   $("#hIntro").textContent = s.intro || "";
-  $("#hPhoto").src = photoUrl(s.profile_image_url);
-  $("#hPhoto").alt = "Portrait of " + (s.name || "");
+  const profilePhoto = $("#hPhoto");
+  const profileSrc = photoUrl(s.profile_image_url);
+  profilePhoto.loading = "eager";
+  profilePhoto.decoding = "async";
+  profilePhoto.fetchPriority = "high";
+  profilePhoto.src = profileSrc + (profileSrc.includes("?") ? "&" : "?") + "v=20261222-photo2";
+  profilePhoto.alt = "Portrait of " + (s.name || "");
+  profilePhoto.addEventListener("error", () => {
+    if (profilePhoto.dataset.fallback) return;
+    profilePhoto.dataset.fallback = "1";
+    profilePhoto.src = "/assets/profile.png?v=20261222-photo-fallback";
+  });
 
   /* ---- Data (one round trip each, in parallel) ---- */
   const [countRes, datesRes, achRes, certRes] = await Promise.all([
