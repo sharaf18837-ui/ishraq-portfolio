@@ -58,11 +58,7 @@
   }
 
   function brandedOpening() {
-    try {
-      if (sessionStorage.getItem("isn-opening-seen")) return;
-      sessionStorage.setItem("isn-opening-seen", "1");
-    } catch (_) {}
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    // Show the branded opening on every fresh page load; do not suppress it after the first visit.
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
