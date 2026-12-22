@@ -11,10 +11,10 @@
   "theme_color": "#020202",
   "icons": [
     {
-      "src": "/assets/isn-logo.webp",
-      "sizes": "512x341",
-      "type": "image/webp",
-      "purpose": "any"
+      "src": "/assets/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
