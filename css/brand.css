@@ -5,26 +5,28 @@
 .footer-brand img{width:136px;height:90px;object-fit:contain}
 @keyframes isn-logo-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(180,20,48,.2))}50%{filter:drop-shadow(0 0 8px rgba(205,30,58,.42))}}
 @keyframes isn-logo-sweep{0%,68%,100%{background-position:180% 0;opacity:0}75%{opacity:.75}91%{background-position:-80% 0;opacity:.45}}
-.isn-splash{position:fixed;inset:0;z-index:9999;background:#030303;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease;overflow:hidden}
-.isn-splash-art{position:relative;width:min(82vw,560px);aspect-ratio:983/861;isolation:isolate}
-.isn-splash-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;opacity:0;filter:drop-shadow(0 0 0 rgba(230,20,55,0))}
-.isn-splash-art .letter-i{clip-path:inset(20% 63% 39% 20%);animation:isn-letter-in .75s ease 2.35s both}
-.isn-splash-art .letter-s{clip-path:inset(19% 34% 39% 34%);animation:isn-letter-in .8s ease 2.8s both}
-.isn-splash-art .letter-n{clip-path:inset(20% 19% 39% 55%);animation:isn-letter-in .8s ease 3.25s both}
-.isn-splash-art .logo-name{clip-path:inset(67% 5% 18% 5%);animation:isn-name-in 1s ease 4.15s both}
-.isn-splash-trail{position:absolute;inset:2% 8% 14%;width:84%;height:84%;overflow:visible;pointer-events:none}
-.isn-splash-trail .trail-draw{fill:none;stroke:url(#isnTrailGradient);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:2200;stroke-dashoffset:2200;animation:isn-trail-draw 2.2s cubic-bezier(.4,0,.2,1) .1s forwards}
-.isn-orbit{position:absolute;inset:7%;border:1px solid rgba(230,40,65,.42);border-left-color:transparent;border-bottom-color:rgba(230,40,65,.18);border-radius:50%;animation:isn-orbit-spin 3.7s linear 2.3s 1;pointer-events:none}
-.isn-orbit i{position:absolute;right:8%;top:17%;width:7px;height:7px;border-radius:50%;background:#ff344f;box-shadow:0 0 12px 4px rgba(255,35,65,.8)}
-.isn-splash-glow{position:absolute;inset:15%;border-radius:50%;pointer-events:none;opacity:0;animation:isn-final-glow .8s ease 5.15s forwards}
-.isn-progress{width:min(170px,44vw);height:2px;background:#21171a;overflow:hidden}
-.isn-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#57091b,#f06a7d,#d9d5d3);transform:translateX(-100%);animation:isn-line 3.2s ease forwards}
+.isn-splash{position:fixed;inset:0;z-index:9999;background:#050405;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:1;visibility:visible;transition:opacity 1s cubic-bezier(.22,.61,.36,1),visibility 1s;overflow:hidden}
+.isn-splash:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(93,9,25,.20),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(120,12,30,.08),transparent 55%);pointer-events:none}
+.isn-splash:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 28%,transparent 72%,rgba(0,0,0,.32));pointer-events:none}
+.isn-splash-art{position:relative;width:min(78vw,520px);aspect-ratio:983/861;isolation:isolate}
+.isn-ambient{position:absolute;inset:17% 14%;border-radius:50%;background:radial-gradient(ellipse,rgba(174,17,43,.16),rgba(90,8,24,.07) 42%,transparent 72%);filter:blur(24px);opacity:0;animation:isn-ambient-in 2s ease 2.55s forwards}
+.isn-master-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(7px) scale(.985);filter:brightness(.82) drop-shadow(0 0 0 rgba(220,20,50,0));animation:isn-master-reveal 1.5s cubic-bezier(.2,.7,.2,1) 2.35s forwards;backface-visibility:hidden}
+.isn-splash-trail{position:absolute;inset:1% 7% 13%;width:86%;height:86%;overflow:visible;pointer-events:none;z-index:2}
+.isn-splash-trail .trail-draw{fill:none;stroke:url(#isnTrailGradient);stroke-width:1.55;stroke-linecap:round;stroke-dasharray:2200;stroke-dashoffset:2200;opacity:.88;animation:isn-trail-draw 2.45s cubic-bezier(.4,0,.2,1) .12s forwards}
+.trail-particle{fill:#ffe5e8;filter:drop-shadow(0 0 5px #ff3150) drop-shadow(0 0 10px rgba(255,35,65,.8));opacity:0;animation:isn-particle-in .15s ease .12s forwards}
+.isn-orbit{position:absolute;inset:8% 9% 16%;border:1px solid rgba(230,40,65,.2);border-right-color:rgba(255,72,92,.65);border-top-color:rgba(230,40,65,.08);border-radius:50%;transform:rotate(-18deg);opacity:0;animation:isn-orbit-in 1.1s ease 3.35s forwards,isn-orbit-turn 12s linear 4.45s infinite;pointer-events:none;z-index:3}
+.isn-orbit i{position:absolute;right:8%;top:17%;width:5px;height:5px;border-radius:50%;background:#ff5269;box-shadow:0 0 9px 3px rgba(255,35,65,.55)}
+.isn-splash-glow{position:absolute;inset:12%;border-radius:50%;pointer-events:none;opacity:0;animation:isn-final-glow 1.5s ease 4.8s forwards}
+.isn-progress{position:relative;z-index:4;width:min(150px,38vw);height:1px;background:rgba(255,255,255,.09);overflow:hidden}
+.isn-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,transparent,#a51b35,#f2c4cb);transform:translateX(-100%);animation:isn-line 6.1s cubic-bezier(.4,0,.2,1) .15s forwards}
 .isn-splash-out{opacity:0;visibility:hidden}
-@keyframes isn-letter-in{from{opacity:0;transform:translateY(8px);filter:brightness(.4)}to{opacity:1;transform:none;filter:brightness(1)}}
-@keyframes isn-name-in{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes isn-master-reveal{0%{opacity:0;transform:translateY(7px) scale(.985);filter:brightness(.72) drop-shadow(0 0 0 rgba(220,20,50,0))}65%{opacity:1;filter:brightness(1.08) drop-shadow(0 0 10px rgba(190,20,48,.16))}100%{opacity:1;transform:none;filter:brightness(1) drop-shadow(0 0 5px rgba(190,20,48,.12))}}
 @keyframes isn-trail-draw{to{stroke-dashoffset:0}}
-@keyframes isn-orbit-spin{to{transform:rotate(360deg)}}
-@keyframes isn-final-glow{to{opacity:1;box-shadow:0 0 38px 8px rgba(190,20,48,.14)}}
+@keyframes isn-particle-in{to{opacity:1}}
+@keyframes isn-ambient-in{to{opacity:1}}
+@keyframes isn-orbit-in{to{opacity:1}}
+@keyframes isn-orbit-turn{to{transform:rotate(342deg)}}
+@keyframes isn-final-glow{to{opacity:1;box-shadow:0 0 48px 10px rgba(190,20,48,.13)}}
 @keyframes isn-line{to{transform:translateX(0)}}
 /* Portrait stays pixel-identical: reflections are rendered on the surrounding frame only. */
 .photo-frame{position:relative;isolation:isolate;overflow:visible;z-index:0;box-shadow:0 0 0 1px rgba(180,20,48,.12),0 0 24px rgba(150,12,35,.08)}
