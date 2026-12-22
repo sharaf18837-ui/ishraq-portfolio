@@ -26,19 +26,55 @@
     const links = PAGES.filter(([, , , sk]) => !sk || !off(sk))
       .map(([href, label, key]) => `<li><a href="${href}"${key === pageKey ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`).join("");
     $("#siteHeader").innerHTML = `<header class="nav"><div class="container">
-      <a href="/" class="brand">${esc(name.split(" ")[0])}<span>.</span></a>
+      <a href="/" class="brand brand-mark" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo.svg" alt="ISN — Ishraq Sharaf Nafi"></a>
       <ul class="nav-links" id="navLinks">${links}</ul>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark theme">◐</button>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span class="bars"><i></i><i></i><i></i></span></button>
       </div></div></header>`;
-    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
+    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand" href="/" aria-label="Back to home"><img src="/assets/isn-logo.svg" alt="ISN — Ishraq Sharaf Nafi"></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
     initTheme(); initMenu();
+  }
+
+
+  function brandedOpening() {
+    try {
+      if (sessionStorage.getItem("isn-opening-seen")) return;
+      sessionStorage.setItem("isn-opening-seen", "1");
+    } catch (_) {}
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const splash = document.createElement("div");
+    splash.className = "isn-splash";
+    splash.innerHTML = `<img src="/assets/isn-logo.svg" alt="ISN" /><div class="isn-progress"><i></i></div><span>ISHRAQ SHARAF NAFI</span>`;
+    document.body.appendChild(splash);
+    window.setTimeout(() => {
+      splash.classList.add("isn-splash-out");
+      window.setTimeout(() => splash.remove(), 850);
+    }, 1700);
+  }
+
+  async function trackVisit(pageKey) {
+    if (!client) return;
+    let visitor = "";
+    try { visitor = localStorage.getItem("isn-visitor-id") || ""; } catch (_) {}
+    if (!visitor) {
+      visitor = window.crypto?.randomUUID?.() || "v-" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+      try { localStorage.setItem("isn-visitor-id", visitor); } catch (_) {}
+    }
+    const ua = navigator.userAgent || "";
+    const device = /iPad|Tablet/i.test(ua) ? "Tablet" : /Mobi|Android/i.test(ua) ? "Mobile" : "Desktop";
+    const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Other";
+    let referrer = null;
+    try { referrer = document.referrer ? new URL(document.referrer).hostname : null; } catch (_) {}
+    try {
+      const { error } = await client.from("visitor_events").insert({ visitor_id: visitor, page: pageKey, device, browser, referrer });
+      if (error) console.debug("Visitor analytics insert failed:", error.message);
+    } catch (e) { console.debug("Visitor analytics unavailable."); }
   }
 
   /** @returns settings object, or null when the page should not render. */
   async function boot(pageKey, sectionKey) {
-    initTheme(); initToTop();
+    initTheme(); initToTop(); brandedOpening();
     if (!configured) { fullPage("Setup needed", "Open config.js and paste your Supabase URL and anon key. See README.md."); return null; }
 
     const { data: s, error } = await client.from("site_settings").select("*").eq("id", 1).maybeSingle();
@@ -46,6 +82,7 @@
     if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); return null; }
 
     buildChrome(s, pageKey);
+    if (s.published) void trackVisit(pageKey);
     document.title = `${pageKey === "home" ? "" : (PAGES.find((p) => p[2] === pageKey)?.[1] + " | ")}${s.name || "Portfolio"}`;
     if (!s.published) $("#previewBanner").hidden = false;
 
