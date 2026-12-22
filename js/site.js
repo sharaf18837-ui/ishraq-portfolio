@@ -73,7 +73,7 @@
     window.setTimeout(() => {
       splash.classList.add("isn-splash-out");
       window.setTimeout(() => splash.remove(), 950);
-    }, 6100);
+    }, 7600);
   }
 
   async function trackVisit(pageKey) {
