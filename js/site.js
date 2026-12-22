@@ -1,11 +1,12 @@
-// Shared page bootstrap for every public page:
-// builds the header/footer, loads site settings, handles "not published" / errors,
-// hides pages the owner switched off, and returns the settings to the page script.
+// Shared page bootstrap for every public page.
 (function () {
   const { $, initTheme, initMenu, initReveal, initToTop } = window.UI;
   const { client, configured, esc } = window.DB;
+  const brandStyles = document.createElement("link");
+  brandStyles.rel = "stylesheet";
+  brandStyles.href = "/css/brand.css?v=20261222";
+  document.head.appendChild(brandStyles);
 
-  // [path, label, page key, section key that can switch it off]
   const PAGES = [
     ["/", "Home", "home", null],
     ["/achievements", "Achievements", "wall", "certificates"],
@@ -26,16 +27,15 @@
     const links = PAGES.filter(([, , , sk]) => !sk || !off(sk))
       .map(([href, label, key]) => `<li><a href="${href}"${key === pageKey ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`).join("");
     $("#siteHeader").innerHTML = `<header class="nav"><div class="container">
-      <a href="/" class="brand brand-mark" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo.svg" alt="ISN — Ishraq Sharaf Nafi"></a>
+      <a href="/" class="brand brand-mark" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo.webp" alt="Ishraq Sharaf Nafi official logo"></a>
       <ul class="nav-links" id="navLinks">${links}</ul>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark theme">◐</button>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span class="bars"><i></i><i></i><i></i></span></button>
       </div></div></header>`;
-    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand" href="/" aria-label="Back to home"><img src="/assets/isn-logo.svg" alt="ISN — Ishraq Sharaf Nafi"></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
+    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand" href="/" aria-label="Back to home"><img src="/assets/isn-logo.webp" alt="Ishraq Sharaf Nafi official logo"></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
     initTheme(); initMenu();
   }
-
 
   function brandedOpening() {
     try {
@@ -45,12 +45,13 @@
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const splash = document.createElement("div");
     splash.className = "isn-splash";
-    splash.innerHTML = `<img src="/assets/isn-logo.svg" alt="ISN" /><div class="isn-progress"><i></i></div><span>ISHRAQ SHARAF NAFI</span>`;
+    splash.setAttribute("role", "presentation");
+    splash.innerHTML = `<img src="/assets/isn-logo.webp" alt="" /><div class="isn-progress" aria-hidden="true"><i></i></div>`;
     document.body.appendChild(splash);
     window.setTimeout(() => {
       splash.classList.add("isn-splash-out");
-      window.setTimeout(() => splash.remove(), 850);
-    }, 1700);
+      window.setTimeout(() => splash.remove(), 950);
+    }, 2350);
   }
 
   async function trackVisit(pageKey) {
@@ -69,23 +70,19 @@
     try {
       const { error } = await client.from("visitor_events").insert({ visitor_id: visitor, page: pageKey, device, browser, referrer });
       if (error) console.debug("Visitor analytics insert failed:", error.message);
-    } catch (e) { console.debug("Visitor analytics unavailable."); }
+    } catch (_) { console.debug("Visitor analytics unavailable."); }
   }
 
-  /** @returns settings object, or null when the page should not render. */
   async function boot(pageKey, sectionKey) {
     initTheme(); initToTop(); brandedOpening();
     if (!configured) { fullPage("Setup needed", "Open config.js and paste your Supabase URL and anon key. See README.md."); return null; }
-
     const { data: s, error } = await client.from("site_settings").select("*").eq("id", 1).maybeSingle();
     if (error) { console.error(error); fullPage("Something went wrong", "The site could not load. Please refresh in a moment."); return null; }
     if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); return null; }
-
     buildChrome(s, pageKey);
     if (s.published) void trackVisit(pageKey);
     document.title = `${pageKey === "home" ? "" : (PAGES.find((p) => p[2] === pageKey)?.[1] + " | ")}${s.name || "Portfolio"}`;
     if (!s.published) $("#previewBanner").hidden = false;
-
     if (sectionKey && (s.sections || {})[sectionKey] === false) {
       $("main").innerHTML = '<section class="section"><div class="container"><p class="empty">This page is not available right now.</p></div></section>';
       $("#loader")?.classList.add("done");
@@ -95,6 +92,5 @@
   }
 
   function ready() { initReveal(); $("#loader")?.classList.add("done"); }
-
   window.Site = { boot, ready };
 })();
