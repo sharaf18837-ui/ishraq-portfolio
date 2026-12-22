@@ -27,13 +27,13 @@
     const links = PAGES.filter(([, , , sk]) => !sk || !off(sk))
       .map(([href, label, key]) => `<li><a href="${href}"${key === pageKey ? ' class="active" aria-current="page"' : ""}>${label}</a></li>`).join("");
     $("#siteHeader").innerHTML = `<header class="nav"><div class="container">
-      <a href="/" class="brand brand-wordmark" aria-label="Ishraq Sharaf Nafi home"><span class="brand-initials">ISN</span><span class="brand-name">ISHRAQ SHARAF NAFI</span></a>
+      <a href="/" class="brand brand-logo" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo.svg" alt="Ishraq Sharaf Nafi"></a>
       <ul class="nav-links" id="navLinks">${links}</ul>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark theme">◐</button>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span class="bars"><i></i><i></i><i></i></span></button>
       </div></div></header>`;
-    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand brand-wordmark" href="/" aria-label="Back to home"><span class="brand-initials">ISN</span><span class="brand-name">ISHRAQ SHARAF NAFI</span></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
+    $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand brand-logo" href="/" aria-label="Back to home"><img src="/assets/isn-logo.svg" alt="Ishraq Sharaf Nafi"></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
     initTheme(); initMenu();
   }
 
@@ -46,7 +46,7 @@
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
-    splash.innerHTML = `<img src="/assets/isn-logo.webp" alt="" /><div class="isn-progress" aria-hidden="true"><i></i></div>`;
+    splash.innerHTML = `<img src="/assets/isn-logo.svg" alt="" /><div class="isn-progress" aria-hidden="true"><i></i></div>`;
     document.body.appendChild(splash);
     window.setTimeout(() => {
       splash.classList.add("isn-splash-out");
@@ -81,6 +81,7 @@
     if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); return null; }
     buildChrome(s, pageKey);
     if (s.published) void trackVisit(pageKey);
+    if (pageKey === "home") brandedOpening();
     document.title = `${pageKey === "home" ? "" : (PAGES.find((p) => p[2] === pageKey)?.[1] + " | ")}${s.name || "Portfolio"}`;
     if (!s.published) $("#previewBanner").hidden = false;
     if (sectionKey && (s.sections || {})[sectionKey] === false) {
