@@ -1,12 +1,12 @@
 /* ISN identity motion: restrained metallic/crimson light, never distort the artwork. */
 .brand-logo{display:flex;align-items:center;line-height:0;flex:none;position:relative;isolation:isolate;overflow:visible}
-.brand-logo img{display:block;width:132px;height:88px;object-fit:contain;mix-blend-mode:screen;transform-origin:center;backface-visibility:hidden;animation:isn-logo-glow 6.5s ease-in-out infinite}
-.brand-logo:after{content:"";position:absolute;inset:2px 0;pointer-events:none;background:linear-gradient(108deg,transparent 34%,rgba(255,255,255,.28) 47%,rgba(220,25,58,.28) 51%,transparent 65%);background-size:240% 100%;background-position:180% 0;animation:isn-logo-sweep 7s ease-in-out infinite;mix-blend-mode:screen}
+.brand-logo img{display:block;width:132px;height:88px;object-fit:contain;mix-blend-mode:lighten;transform-origin:center;backface-visibility:hidden;animation:isn-logo-glow 6.5s ease-in-out infinite}
+.brand-logo:after{content:"";position:absolute;inset:2px 0;pointer-events:none;background:linear-gradient(108deg,transparent 34%,rgba(255,255,255,.28) 47%,rgba(220,25,58,.28) 51%,transparent 65%);background-size:240% 100%;background-position:180% 0;animation:isn-logo-sweep 7s ease-in-out infinite;mix-blend-mode:lighten}
 .footer-brand img{width:136px;height:90px;object-fit:contain}
 @keyframes isn-logo-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(180,20,48,.2))}50%{filter:drop-shadow(0 0 8px rgba(205,30,58,.42))}}
 @keyframes isn-logo-sweep{0%,68%,100%{background-position:180% 0;opacity:0}75%{opacity:.75}91%{background-position:-80% 0;opacity:.45}}
 .isn-splash{position:fixed;inset:0;z-index:9999;background:#030303;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:1;visibility:visible;transition:opacity .85s ease,visibility .85s ease;overflow:hidden}
-.isn-splash img{position:relative;z-index:1;width:min(82vw,560px);height:auto;max-height:66vh;object-fit:contain;mix-blend-mode:screen;animation:isn-logo-reveal 1.35s cubic-bezier(.2,.8,.2,1) both,isn-logo-glow 5s ease-in-out 1.35s infinite}
+.isn-splash img{position:relative;z-index:1;width:min(82vw,560px);height:auto;max-height:66vh;object-fit:contain;mix-blend-mode:lighten;animation:isn-logo-reveal 1.35s cubic-bezier(.2,.8,.2,1) both,isn-logo-glow 5s ease-in-out 1.35s infinite}
 .isn-splash:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.1) 48%,rgba(208,24,55,.2) 51%,transparent 64%);transform:translateX(-120%);animation:isn-splash-sweep 2.4s ease-in-out .2s both}
 .isn-progress{width:min(170px,44vw);height:2px;background:#21171a;overflow:hidden}
 .isn-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#57091b,#f06a7d,#d9d5d3);transform:translateX(-100%);animation:isn-line 2s ease forwards}
@@ -23,4 +23,4 @@
 @keyframes isn-edge-sweep{0%,100%{background-position:0% 50%;filter:brightness(.88)}50%{background-position:100% 50%;filter:brightness(1.2)}}
 @keyframes isn-ambient{0%,100%{opacity:.48}50%{opacity:.95}}
 @media(max-width:560px){.brand-logo img{width:116px;height:78px}.footer-brand img{width:116px;height:78px}.photo-frame:before{inset:-2px}}
-@media(prefers-reduced-motion:reduce){.brand-logo img,.brand-logo:after,.isn-splash img,.isn-splash:after,.isn-progress i,.photo-frame:before,.photo-frame:after{animation:none!important}.isn-splash{display:none!important}}
+@media(prefers-reduced-motion:reduce){.brand-logo img,.brand-logo:after,.photo-frame:before,.photo-frame:after{animation:none!important}.isn-splash img,.isn-splash:after,.isn-progress i{animation:none!important}.isn-splash{transition:none!important}.isn-splash-out{visibility:hidden!important;opacity:0!important}}
