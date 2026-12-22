@@ -58,22 +58,42 @@
   }
 
   function brandedOpening() {
-    // Show the branded opening on every fresh page load; do not suppress it after the first visit.
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
-    splash.innerHTML = `<div class="isn-splash-art" aria-hidden="true">
-      <svg class="isn-splash-trail" viewBox="0 0 600 520" preserveAspectRatio="none"><defs><linearGradient id="isnTrailGradient"><stop offset="0" stop-color="#5d0b1c"/><stop offset=".48" stop-color="#ff304f"/><stop offset="1" stop-color="#f7d6d7"/></linearGradient></defs><path class="trail-draw" d="M300 20 C470 20 580 120 580 260 C580 405 455 500 300 500 C145 500 20 405 20 260 C20 120 130 20 300 20"/></svg>
-      <img class="letter-i" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="letter-s" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="letter-n" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <img class="logo-name" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" />
-      <div class="isn-orbit"><i></i></div><div class="isn-splash-glow"></div></div><div class="isn-progress" aria-hidden="true"><i></i></div>`;
+    splash.innerHTML = `<video class="isn-opening-video" autoplay muted playsinline preload="auto" aria-hidden="true">
+      <source src="https://github.com/user-attachments/assets/ccd020ab-aae8-4ed5-975e-b01350586518" type="video/mp4">
+    </video><img class="isn-opening-fallback" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" hidden>
+    <div class="isn-progress" aria-hidden="true"><i></i></div>`;
     document.body.appendChild(splash);
-    window.setTimeout(() => {
+
+    const video = splash.querySelector("video");
+    const fallback = splash.querySelector(".isn-opening-fallback");
+    let finished = false;
+    const close = () => {
+      if (finished) return;
+      finished = true;
       splash.classList.add("isn-splash-out");
-      window.setTimeout(() => splash.remove(), 950);
-    }, 6100);
+      window.setTimeout(() => splash.remove(), 800);
+    };
+    const showFallback = () => {
+      video.remove();
+      fallback.hidden = false;
+      window.setTimeout(close, 2600);
+    };
+    video.addEventListener("ended", close, { once: true });
+    video.addEventListener("error", showFallback, { once: true });
+    video.addEventListener("stalled", () => {
+      if (video.readyState < 2) showFallback();
+    }, { once: true });
+    window.setTimeout(() => {
+      if (!finished && video.readyState < 2) showFallback();
+      else if (!finished) close();
+    }, 12000);
+    const playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.catch === "function") {
+      playAttempt.catch(showFallback);
+    }
   }
 
   async function trackVisit(pageKey) {
