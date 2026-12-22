@@ -95,7 +95,7 @@
 
   async function boot(pageKey, sectionKey) {
     initTheme(); initToTop();
-    if (!configured) { fullPage("Setup needed", "Open config.js and paste your Supabase URL and anon key. See README.md."); return null; }
+    if (!configured || !client) { fullPage("Connection unavailable", "The website could not connect to its data service. Please refresh in a moment."); ready(); return null; }
     let result;
     try {
       result = await Promise.race([
@@ -109,8 +109,8 @@
       return null;
     }
     const { data: s, error } = result;
-    if (error) { console.error(error); fullPage("Something went wrong", "The site could not load. Please refresh in a moment."); return null; }
-    if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); return null; }
+    if (error) { console.error(error); fullPage("Something went wrong", "The site could not load. Please refresh in a moment."); ready(); return null; }
+    if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); ready(); return null; }
     buildChrome(s, pageKey);
     if (s.published) void trackVisit(pageKey);
     if (pageKey === "home") brandedOpening();
