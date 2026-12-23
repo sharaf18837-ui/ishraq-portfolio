@@ -16,9 +16,7 @@
   }
 
   function card(x) {
-    const initials = (x.organization || x.title || "ORG").split(/\\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-    const logoSrc = x.image_path ? (/^https?:\\/\\//i.test(x.image_path) ? x.image_path : fileUrl("site", x.image_path)) : "";
-    const img = logoSrc ? '<img class="logo" loading="lazy" src="' + esc(logoSrc) + '" alt="' + esc(x.organization || x.title) + ' logo">' : '<span class="logo logo-fallback" aria-hidden="true">' + esc(initials) + '</span>';
+    const img = x.image_path ? `<img class="logo" loading="lazy" src="${esc(fileUrl("site", x.image_path))}" alt="">` : "";
     const sub = [x.organization, x.role].filter(Boolean).map(esc).join(" · ");
     return `<article class="card exp-card">${img}<div>
       <h4>${esc(x.title)}${x.featured ? ' <span class="star" title="Featured">★</span>' : ""}</h4>
