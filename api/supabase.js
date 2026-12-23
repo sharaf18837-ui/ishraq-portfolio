@@ -8,9 +8,12 @@ module.exports = async function handler(req, res) {
     return;
   }
   incoming.searchParams.delete("path");
+  const queryApiKey = incoming.searchParams.get("apikey");
+  incoming.searchParams.delete("apikey");
   const query = incoming.searchParams.toString();
   const upstreamUrl = "https://dkpanlsgevykyjlgukps.supabase.co/" + path + (query ? "?" + query : "");
   const headers = new Headers();
+  if (queryApiKey) headers.set("apikey", queryApiKey);
   const allowed = [
     "accept", "accept-profile", "apikey", "authorization", "cache-control",
     "content-type", "if-match", "if-none-match", "prefer", "range",
