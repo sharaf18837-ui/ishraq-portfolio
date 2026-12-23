@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treasure Vault | Ishraq Sharaf Nafi</title>
+  <meta name="description" content="A quiet place for a fresh thought, a little courage and a new perspective.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <link rel="stylesheet" href="/css/treasure-vault.css?v=1">
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-label="Loading"><i></i></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div id="siteHeader"></div>
+  <main>
+    <section class="page-head"><div class="container reveal"><p class="eyebrow">A little something hidden</p><h1 class="h-display h-lg">Treasure Vault</h1><p class="lead">A fresh thought for the next step of your journey.</p></div></section>
+    <section class="section tight"><div class="container vault-wrap">
+      <div class="vault-card" aria-live="polite">
+        <div class="vault-mark" aria-hidden="true">✦</div>
+        <p class="vault-kicker">YOUR DAILY SPARK</p>
+        <blockquote id="vaultQuote">The best journeys begin with one honest step.</blockquote>
+        <p class="vault-index" id="vaultIndex">A thought from the vault</p>
+        <button class="btn btn-primary" id="openVault" type="button">Open a new treasure <span aria-hidden="true">↗</span></button>
+        <p class="vault-note">100 original thoughts · A different one each time, until the collection resets.</p>
+      </div>
+      <a class="vault-back" href="/">← Back to portfolio</a>
+    </div></section>
+  </main>
+  <div id="siteFooter"></div>
+  <button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/config.js"></script>
+  <script defer src="/js/supabase.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/site.js?v=20261223-original-video4"></script>
+  <script defer src="/js/treasure-vault.js?v=1"></script>
+</body>
+</html>
