@@ -1,8 +1,23 @@
-// Supabase client + small helpers shared by the public site and the admin.
+// Supabase client + same-origin proxy for networks that cannot reach Supabase directly.
 (function () {
   const c = window.CFG || {};
   const configured = !!(c.SUPABASE_URL && c.SUPABASE_ANON_KEY && !/^YOUR_/.test(c.SUPABASE_URL) && !/^YOUR_/.test(c.SUPABASE_ANON_KEY));
-  const client = configured && window.supabase ? window.supabase.createClient(c.SUPABASE_URL, c.SUPABASE_ANON_KEY) : null;
+  const upstream = configured ? new URL(c.SUPABASE_URL) : null;
+
+  // Keep browser requests on the portfolio's own domain; the server forwards them to Supabase.
+  // This avoids local DNS/firewall issues on some Wi-Fi networks.
+  const proxyFetch = async (input, init) => {
+    let url;
+    try { url = new URL(input instanceof Request ? input.url : input, location.href); } catch (_) { return fetch(input, init); }
+    if (!upstream || url.origin !== upstream.origin) return fetch(input, init);
+    const proxied = new URL("/api/supabase" + url.pathname + url.search, location.origin);
+    const request = input instanceof Request ? new Request(proxied, input) : proxied;
+    return fetch(request, init);
+  };
+
+  const client = configured && window.supabase
+    ? window.supabase.createClient(c.SUPABASE_URL, c.SUPABASE_ANON_KEY, { global: { fetch: proxyFetch } })
+    : null;
 
   /** Escape text before putting it into innerHTML. Use for ALL database content. */
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -12,13 +27,22 @@
     try { const x = new URL(u); return x.protocol === "https:" || x.protocol === "http:" ? x.href : ""; } catch { return ""; }
   }
 
-  /** Public URL of an uploaded file. */
-  const fileUrl = (bucket, path) => (client && path ? client.storage.from(bucket).getPublicUrl(path).data.publicUrl : "");
+  /** Route public Supabase storage assets through the same-origin proxy too. */
+  function sameOriginSupabaseUrl(value) {
+    if (!value) return "";
+    try {
+      const u = new URL(value, location.href);
+      if (upstream && u.origin === upstream.origin) return location.origin + "/api/supabase" + u.pathname + u.search;
+      return u.href;
+    } catch { return ""; }
+  }
+  const fileUrl = (bucket, path) => (client && path ? sameOriginSupabaseUrl(client.storage.from(bucket).getPublicUrl(path).data.publicUrl) : "");
 
   /** Profile photo URL: uploaded (full URL) or the bundled default (relative path). */
   function photoUrl(v) {
     if (!v) return "/assets/profile.png";
-    return /^https?:\/\//.test(v) || v.startsWith("/") ? v : "/" + v;
+    if (/^https?:\/\//.test(v)) return sameOriginSupabaseUrl(v);
+    return v.startsWith("/") ? v : "/" + v;
   }
 
   window.DB = { client, configured, esc, safeUrl, fileUrl, photoUrl };
