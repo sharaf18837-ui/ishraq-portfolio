@@ -1,6 +1,6 @@
 /* Reset, typography, layout primitives */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -42,7 +42,7 @@ button { cursor: pointer; }
 .ambient { position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(600px 400px at 90% -5%, var(--accent-glow), transparent 70%); }
 
 /* Reveal on scroll */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity 0.42s ease-out, transform 0.42s ease-out; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* Skeleton loading */
