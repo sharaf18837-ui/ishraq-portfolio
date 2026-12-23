@@ -58,42 +58,19 @@
   }
 
   function brandedOpening() {
+    // Use the already-optimized local WebP logo. Avoid the remote video proxy:
+    // it could delay the first view on slower mobile connections.
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
-    splash.innerHTML = `<video class="isn-opening-video" autoplay muted playsinline preload="metadata" aria-hidden="true">
-      <source src="/api/logo-video" type="video/mp4">
-    </video><img class="isn-opening-fallback" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" hidden>
-    <div class="isn-progress" aria-hidden="true"><i></i></div>`;
+    splash.innerHTML = `<img class="isn-opening-fallback" src="/assets/isn-logo-final.webp?v=20261223-fast-logo" alt="Ishraq Sharaf Nafi" fetchpriority="high" decoding="async">
+      <div class="isn-progress" aria-hidden="true"><i></i></div>`;
     document.body.appendChild(splash);
-
-    const video = splash.querySelector("video");
-    const fallback = splash.querySelector(".isn-opening-fallback");
-    let finished = false;
-    const close = () => {
-      if (finished) return;
-      finished = true;
-      splash.classList.add("isn-splash-out");
-      window.setTimeout(() => splash.remove(), 800);
-    };
-    const showFallback = () => {
-      video.remove();
-      fallback.hidden = false;
-      window.setTimeout(close, 2600);
-    };
-    video.addEventListener("ended", close, { once: true });
-    video.addEventListener("error", showFallback, { once: true });
-    video.addEventListener("stalled", () => {
-      if (video.readyState < 2) showFallback();
-    }, { once: true });
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 1100;
     window.setTimeout(() => {
-      if (!finished && video.readyState < 2) showFallback();
-      else if (!finished) close();
-    }, 12000);
-    const playAttempt = video.play();
-    if (playAttempt && typeof playAttempt.catch === "function") {
-      playAttempt.catch(showFallback);
-    }
+      splash.classList.add("isn-splash-out");
+      window.setTimeout(() => splash.remove(), 500);
+    }, delay);
   }
 
   async function trackVisit(pageKey) {
