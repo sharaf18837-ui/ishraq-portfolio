@@ -24,7 +24,7 @@
   });
   const brandStyles = document.createElement("link");
   brandStyles.rel = "stylesheet";
-  brandStyles.href = "/css/brand.css?v=20261223-performance1";
+  brandStyles.href = "/css/brand.css?v=20261223-performance3";
   document.head.appendChild(brandStyles);
 
   const PAGES = [
@@ -61,7 +61,7 @@
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
-    splash.innerHTML = `<video class="isn-opening-video" autoplay muted playsinline preload="auto" poster="/assets/isn-logo-final.webp">
+    splash.innerHTML = `<video class="isn-opening-video" muted playsinline preload="auto" >
       <source src="/api/logo-video" type="video/mp4">
     </video>`;
     document.body.appendChild(splash);
@@ -73,14 +73,30 @@
       splash.classList.add("isn-splash-out");
       window.setTimeout(() => splash.remove(), 850);
     };
+    video.addEventListener("canplay", () => video.classList.add("ready"), { once: true });
     video.addEventListener("ended", close, { once: true });
     video.addEventListener("error", close, { once: true });
     // Keep the opening video, but never let it hold the visitor on the intro screen.
     window.setTimeout(close, 10000);
-    const play = video.play();
-    if (play && typeof play.catch === "function") {
-      play.catch(() => window.setTimeout(close, 1800));
-    }
+    let started = false;
+    const startWhenBuffered = () => {
+      if (started || finished) return;
+      const ahead = video.buffered.length ? video.buffered.end(video.buffered.length - 1) - video.currentTime : 0;
+      if (video.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA && ahead < 1.5) return;
+      started = true;
+      const play = video.play();
+      if (play && typeof play.catch === "function") play.catch(close);
+    };
+    video.addEventListener("canplay", startWhenBuffered);
+    video.addEventListener("progress", startWhenBuffered);
+    video.addEventListener("canplaythrough", startWhenBuffered, { once: true });
+    window.setTimeout(() => {
+      if (!started && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+        started = true;
+        const play = video.play();
+        if (play && typeof play.catch === "function") play.catch(close);
+      }
+    }, 4500);
   }
 
   async function trackVisit(pageKey) {
