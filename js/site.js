@@ -58,19 +58,29 @@
   }
 
   function brandedOpening() {
-    // Use the already-optimized local WebP logo. Avoid the remote video proxy:
-    // it could delay the first view on slower mobile connections.
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
-    splash.innerHTML = `<img class="isn-opening-fallback" src="/assets/isn-logo-final.webp?v=20261223-fast-logo" alt="Ishraq Sharaf Nafi" fetchpriority="high" decoding="async">
-      <div class="isn-progress" aria-hidden="true"><i></i></div>`;
+    splash.innerHTML = `<video class="isn-opening-video" autoplay muted playsinline preload="auto" poster="/assets/isn-logo-final.webp">
+      <source src="https://github.com/user-attachments/assets/ccd020ab-aae8-4ed5-975e-b01350586518" type="video/mp4">
+    </video>`;
     document.body.appendChild(splash);
-    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 1100;
-    window.setTimeout(() => {
+    const video = splash.querySelector("video");
+    let finished = false;
+    const close = () => {
+      if (finished) return;
+      finished = true;
       splash.classList.add("isn-splash-out");
-      window.setTimeout(() => splash.remove(), 500);
-    }, delay);
+      window.setTimeout(() => splash.remove(), 850);
+    };
+    video.addEventListener("ended", close, { once: true });
+    video.addEventListener("error", close, { once: true });
+    // Keep the opening video, but never let it hold the visitor on the intro screen.
+    window.setTimeout(close, 10000);
+    const play = video.play();
+    if (play && typeof play.catch === "function") {
+      play.catch(() => window.setTimeout(close, 1800));
+    }
   }
 
   async function trackVisit(pageKey) {
