@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mystery Vault | Ishraq Sharaf Nafi</title>
+  <meta name="description" content="Explore four hidden discoveries inside the ISN portfolio.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/mystery-vault.css">
+</head>
+<body class="vault-page">
+  <header class="nav"><div class="container nav-inner"><a class="brand" href="/">ISN<span>.</span></a><nav class="vault-nav" id="vaultNav"><a href="/">Portfolio</a><a href="/achievements">Achievements</a><a href="/experience">Experience</a><a class="active" href="/mystery-vault">Mystery Vault</a></nav><button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button></div></header>
+  <main>
+    <section class="vault-hero"><div class="container vault-hero-grid"><div class="vault-copy"><p class="eyebrow">A hidden corner of ISN</p><h1 class="h-display vault-title">MYSTERY<br><span>VAULT</span></h1><p class="vault-subtitle">Some things are discovered, not displayed.</p><p class="vault-intro">Four small discoveries. A few stories, verified facts, and one challenge. Explore at your own pace.</p><a class="btn btn-primary vault-cta" href="#discoveries">Explore the vault <span aria-hidden="true">↘</span></a></div><div class="vault-art" aria-hidden="true"><div class="vault-halo"></div><div class="vault-chest"><div class="chest-lid"></div><div class="chest-body"><span class="chest-lock"></span></div><div class="chest-base"></div></div><span class="vault-sigil">ISN</span></div></div></section>
+    <section class="container vault-progress-wrap" aria-label="Discovery progress"><div class="progress-top"><span class="eyebrow">Your discoveries</span><strong id="progressText">0 / 4 UNLOCKED</strong></div><div class="progress-track"><span id="progressBar"></span></div></section>
+    <section class="section vault-section" id="discoveries"><div class="container"><div class="vault-section-head"><div><p class="eyebrow">Choose a sealed file</p><h2 class="h-display h-lg">The four discoveries</h2></div><p class="muted">Each card opens a different corner of the vault.</p></div>
+      <div class="vault-grid">
+        <article class="vault-card" data-card="random"><div class="vault-card-art envelope-art"><span>✉</span><i>ISN</i></div><div class="vault-card-body"><p class="vault-index">FILE 01 · RANDOM</p><h3>Random Discovery</h3><p>Open a surprise note or thought for the day.</p><button class="vault-open" data-open="random" type="button">Open discovery <span>↗</span></button></div></article>
+        <article class="vault-card" data-card="milestones"><div class="vault-card-art journal-art"><span>✧</span><i>THE JOURNAL</i></div><div class="vault-card-body"><p class="vault-index">FILE 02 · JOURNAL</p><h3>Behind the Milestones</h3><p>A closer look at selected moments and achievements.</p><button class="vault-open" data-open="milestones" type="button">Open discovery <span>↗</span></button></div></article>
+        <article class="vault-card" data-card="facts"><div class="vault-card-art lens-art"><span>⌕</span><i>THE DETAILS</i></div><div class="vault-card-body"><p class="vault-index">FILE 03 · VERIFIED</p><h3>Hidden Facts</h3><p>Interesting details grounded in verified portfolio facts.</p><button class="vault-open" data-open="facts" type="button">Open discovery <span>↗</span></button></div></article>
+        <article class="vault-card" data-card="challenge"><div class="vault-card-art key-art"><span>⚿</span><i>THE KEY</i></div><div class="vault-card-body"><p class="vault-index">FILE 04 · INTERACTIVE</p><h3>The Secret Challenge</h3><p>Solve a quick riddle to reveal the final clue.</p><button class="vault-open" data-open="challenge" type="button">Open discovery <span>↗</span></button></div></article>
+      </div>
+    </div></section>
+    <section class="container vault-reward" id="finalReward" hidden><div class="reward-mark">✦</div><p class="eyebrow">All discoveries complete</p><h2 class="h-display">The vault is yours to explore.</h2><p>“You discovered what wasn't meant to be seen at first glance.”</p><button class="btn" id="resetVault" type="button">Explore again</button></section>
+    <section class="container vault-note"><span>◇</span><p>A little curiosity. No personal information required.</p></section>
+  </main>
+  <footer class="footer"><div class="container"><span>© <span id="year"></span> Ishraq Sharaf Nafi</span><a href="/">Return to portfolio</a></div></footer>
+  <div class="vault-modal" id="vaultModal" hidden><div class="vault-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button><p class="eyebrow" id="modalEyebrow">SEALED FILE</p><h2 class="h-display" id="modalTitle">Discovery</h2><div id="modalContent" class="modal-content"></div><div class="modal-foot"><span id="modalStatus">Discovery unlocked</span><button class="btn btn-sm btn-primary" id="modalDone" type="button">Done</button></div></div></div>
+  <script src="/js/mystery-vault.js" defer></script>
+</body></html>
