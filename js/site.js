@@ -61,9 +61,12 @@
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
-    splash.innerHTML = `<video class="isn-opening-video" muted playsinline preload="auto" >
-      <source src="/api/logo-video" type="video/mp4">
-    </video>`;
+    splash.innerHTML = `<div class="isn-opening-frame">
+      <video class="isn-opening-video" muted playsinline preload="auto">
+        <source src="/api/logo-video?v=4" type="video/mp4">
+      </video>
+      <div class="isn-opening-caption"><span>ISHRAQ SHARAF NAFI</span><i>PERSONAL PORTFOLIO</i></div>
+    </div>`;
     document.body.appendChild(splash);
     const video = splash.querySelector("video");
     let finished = false;
@@ -73,7 +76,7 @@
       splash.classList.add("isn-splash-out");
       window.setTimeout(() => splash.remove(), 850);
     };
-    video.addEventListener("canplay", () => video.classList.add("ready"), { once: true });
+    video.addEventListener("playing", () => video.classList.add("ready"), { once: true });
     video.addEventListener("ended", close, { once: true });
     video.addEventListener("error", close, { once: true });
     // Keep the opening video, but never let it hold the visitor on the intro screen.
@@ -120,6 +123,8 @@
 
   async function boot(pageKey, sectionKey) {
     initTheme(); initToTop();
+    // Show the real opening immediately, without waiting for remote settings.
+    if (pageKey === "home") brandedOpening();
     // Render the portfolio identity and navigation immediately, before the
     // remote settings request. This prevents a blank header on slower networks.
     buildChrome({ name: "Ishraq Sharaf Nafi", sections: {} }, pageKey);
@@ -141,7 +146,6 @@
     if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); ready(); return null; }
     buildChrome(s, pageKey);
     if (s.published) void trackVisit(pageKey);
-    if (pageKey === "home") brandedOpening();
     document.title = `${pageKey === "home" ? "" : (PAGES.find((p) => p[2] === pageKey)?.[1] + " | ")}${s.name || "Portfolio"}`;
     if (!s.published) $("#previewBanner").hidden = false;
     if (sectionKey && (s.sections || {})[sectionKey] === false) {
