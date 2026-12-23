@@ -24,7 +24,7 @@
   });
   const brandStyles = document.createElement("link");
   brandStyles.rel = "stylesheet";
-  brandStyles.href = "/css/brand.css?v=20261222-responsive-video2";
+  brandStyles.href = "/css/brand.css?v=20261223-performance1";
   document.head.appendChild(brandStyles);
 
   const PAGES = [
@@ -61,7 +61,7 @@
     const splash = document.createElement("div");
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
-    splash.innerHTML = `<video class="isn-opening-video" autoplay muted playsinline preload="auto" aria-hidden="true">
+    splash.innerHTML = `<video class="isn-opening-video" autoplay muted playsinline preload="metadata" aria-hidden="true">
       <source src="/api/logo-video" type="video/mp4">
     </video><img class="isn-opening-fallback" src="/assets/isn-logo-final.webp?v=20261222-approved-logo" alt="" hidden>
     <div class="isn-progress" aria-hidden="true"><i></i></div>`;
