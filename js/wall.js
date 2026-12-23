@@ -8,7 +8,7 @@
 
   const PAGE = 24;
   const state = { q: "", cat: "", sort: "new" };
-  let certs = [], awards = [], shown = PAGE, signature = "";
+  let certs = [], awards = [], shown = PAGE, signature = "", visibleCerts = [], activeIndex = -1;
 
   const isPdf = (c) => c.file_type === "pdf" || /\.pdf$/i.test(c.file_path || "");
   const urlOf = (c) => fileUrl("certificates", c.file_path);
@@ -49,6 +49,7 @@
       return !q || `${c.title} ${c.organization || ""} ${c.description || ""} ${c.category}`.toLowerCase().includes(q);
     }).sort((x, y) => (state.sort === "old" ? 1 : -1) * (when(x) < when(y) ? -1 : 1));
 
+    visibleCerts = list;
     $("#wcount").textContent = `${list.length} certificate${list.length === 1 ? "" : "s"}`;
     $("#wempty").hidden = list.length > 0; $("#wempty").textContent = "No certificates found.";
     $("#gallery").innerHTML = list.slice(0, shown).map((c) => `<button type="button" class="card cert" data-id="${esc(c.id)}">
@@ -64,18 +65,46 @@
   $("#wcats").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) { state.cat = b.dataset.cat; shown = PAGE; draw(); } });
   $("#wmore").addEventListener("click", () => { shown += PAGE; draw(); });
 
-  /* ---- Viewer (image preview or PDF link) ---- */
+  /* ---- Immersive viewer: preserve each source file's natural orientation and ratio ---- */
   const viewer = $("#viewer");
-  $("#gallery").addEventListener("click", (e) => {
-    const card = e.target.closest("[data-id]"); if (!card) return;
-    const c = certs.find((x) => x.id === card.dataset.id); if (!c) return;
+  const renderViewer = () => {
+    const c = visibleCerts[activeIndex];
+    if (!c) return;
     const url = esc(urlOf(c));
-    $("#vBody").innerHTML = `${isPdf(c) ? `<div class="protected-cert pdf-preview" style="position:relative;overflow:hidden"><iframe style="width:100%;height:70vh;border:0" src="${url}#toolbar=0&navpanes=0" title="Certificate preview"></iframe><span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>` : `<div class="protected-cert image-preview" style="position:relative;overflow:hidden"><img draggable="false" src="${url}" alt="${esc(c.title)}"><span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>`}
-      <h3 class="h-display" style="margin:14px 0 4px;font-size:1.5rem">${esc(c.title)}</h3>
-      <p class="muted" style="margin:0 0 8px">${esc(c.organization || "")}${c.issue_date ? " · " + esc(c.issue_date) : ""} · ${esc(c.category)}</p>
-      ${c.description ? `<p class="prose">${esc(c.description)}</p>` : ""}
-      <p class="muted" style="font-size:.8rem">Preview only · Please do not copy or redistribute.</p>`;
+    $("#vCounter").textContent = `${activeIndex + 1} / ${visibleCerts.length}`;
+    $("#vPrev").disabled = activeIndex <= 0;
+    $("#vNext").disabled = activeIndex >= visibleCerts.length - 1;
+    $("#vBody").innerHTML = `${isPdf(c)
+      ? `<div class="protected-cert immersive-document pdf-preview"><iframe src="${url}#toolbar=0&navpanes=0" title="Certificate preview"></iframe><span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>`
+      : `<div class="protected-cert immersive-document image-preview"><img draggable="false" decoding="async" fetchpriority="high" src="${url}" alt="${esc(c.title)}"><span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>`}
+      <div class="viewer-caption">
+        <h2 class="h-display">${esc(c.title)}</h2>
+        <p>${esc(c.organization || "")}${c.issue_date ? " · " + esc(c.issue_date) : ""} · ${esc(c.category)}</p>
+        ${c.description ? `<div class="prose">${esc(c.description)}</div>` : ""}
+        <small>Preview only · Please do not copy or redistribute.</small>
+      </div>`;
+  };
+  const openViewer = (id) => {
+    activeIndex = visibleCerts.findIndex((c) => String(c.id) === String(id));
+    if (activeIndex < 0) return;
+    renderViewer();
     viewer.showModal();
+  };
+  $("#gallery").addEventListener("click", (e) => {
+    const card = e.target.closest("[data-id]");
+    if (card) openViewer(card.dataset.id);
+  });
+  const moveViewer = (step) => {
+    const next = activeIndex + step;
+    if (next < 0 || next >= visibleCerts.length) return;
+    activeIndex = next;
+    renderViewer();
+  };
+  $("#vPrev").addEventListener("click", () => moveViewer(-1));
+  $("#vNext").addEventListener("click", () => moveViewer(1));
+  viewer.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); moveViewer(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); moveViewer(1); }
   });
   // Discourage casual saving; browser/device screenshots cannot be reliably blocked.
   document.addEventListener("contextmenu", (e) => { if (e.target.closest(".protected-cert")) e.preventDefault(); });
