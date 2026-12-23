@@ -50,9 +50,17 @@
         <div class="gallery-foot"><button class="btn" id="wmore" type="button" hidden>Show more</button></div>
       </div>
     </section>
-    <dialog class="viewer" id="viewer" aria-label="Certificate">
-      <button class="icon-btn viewer-x" id="vClose" type="button" aria-label="Close">✕</button>
-      <div id="vBody"></div>
+    <dialog class="viewer immersive-viewer" id="viewer" aria-label="Certificate viewer">
+      <header class="viewer-topbar">
+        <span class="viewer-brand">ISN <i> / </i> CERTIFICATE ARCHIVE</span>
+        <span class="viewer-counter" id="vCounter" aria-live="polite"></span>
+        <button class="icon-btn viewer-x" id="vClose" type="button" aria-label="Close viewer">✕</button>
+      </header>
+      <div class="viewer-stage">
+        <button class="viewer-nav viewer-prev" id="vPrev" type="button" aria-label="Previous certificate">‹</button>
+        <div id="vBody" class="viewer-content"></div>
+        <button class="viewer-nav viewer-next" id="vNext" type="button" aria-label="Next certificate">›</button>
+      </div>
     </dialog>
   </main>
   <div id="siteFooter"></div>
@@ -64,7 +72,7 @@
   <script src="/js/supabase.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/site.js?v=20261222-logo6"></script>
-  <script src="/js/wall.js?v=20261221-watermark2"></script>
+  <script src="/js/wall.js?v=20261223-immersive1"></script>
   <script src="/js/pwa.js" defer></script>
 </body>
 </html>
