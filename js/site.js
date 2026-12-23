@@ -94,6 +94,9 @@
 
   async function boot(pageKey, sectionKey) {
     initTheme(); initToTop();
+    // Render the portfolio identity and navigation immediately, before the
+    // remote settings request. This prevents a blank header on slower networks.
+    buildChrome({ name: "Ishraq Sharaf Nafi", sections: {} }, pageKey);
     if (!configured || !client) { fullPage("Connection unavailable", "The website could not connect to its data service. Please refresh in a moment."); ready(); return null; }
     let result;
     try {
