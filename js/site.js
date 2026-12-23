@@ -62,7 +62,7 @@
     splash.className = "isn-splash";
     splash.setAttribute("role", "presentation");
     splash.innerHTML = `<video class="isn-opening-video" autoplay muted playsinline preload="auto" poster="/assets/isn-logo-final.webp">
-      <source src="https://github.com/user-attachments/assets/ccd020ab-aae8-4ed5-975e-b01350586518" type="video/mp4">
+      <source src="/api/logo-video" type="video/mp4">
     </video>`;
     document.body.appendChild(splash);
     const video = splash.querySelector("video");
