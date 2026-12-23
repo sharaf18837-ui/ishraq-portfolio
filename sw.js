@@ -1,4 +1,4 @@
-const CACHE = "ishraq-portfolio-shell-v3";
+const CACHE = "ishraq-portfolio-shell-v4";
 self.addEventListener("install", (event) => {
   // Do not fail installation if an optional page or asset is unavailable.
   event.waitUntil(self.skipWaiting());
@@ -27,7 +27,7 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
-  if (/\.(?:css|js|svg|webmanifest|webp)$/.test(url.pathname)) {
+  if (/\.(?:css|js|svg|webmanifest|webp|png|jpe?g|avif)$/.test(url.pathname)) {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request).then((response) => {
         if (response.ok) {

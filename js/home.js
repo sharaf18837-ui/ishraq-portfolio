@@ -31,8 +31,8 @@
       Promise.all([
         client.from("certificates").select("id", { count: "exact", head: true }),
         client.from("certificates").select("id,title,issue_date").not("issue_date", "is", null),
-        client.from("achievements").select("*").eq("featured", true).order("created_at", { ascending: false }).limit(6),
-        client.from("certificates").select("*").eq("featured", true).order("created_at", { ascending: false }).limit(6)
+        client.from("achievements").select("id,title,description,created_at").eq("featured", true).order("created_at", { ascending: false }).limit(6),
+        client.from("certificates").select("id,title,organization,file_type,file_path,created_at").eq("featured", true).order("created_at", { ascending: false }).limit(6)
       ]),
       new Promise((_, reject) => window.setTimeout(() => reject(new Error("Portfolio content request timed out")), 9000))
     ]);
