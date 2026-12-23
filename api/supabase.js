@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
   const upstreamUrl = "https://dkpanlsgevykyjlgukps.supabase.co" + requestPath.slice(prefix.length);
   const headers = new Headers();
   const allowed = [
-    "accept", "accept-encoding", "accept-profile", "apikey", "authorization",
+    "accept", "accept-profile", "apikey", "authorization",
     "cache-control", "content-type", "if-match", "if-none-match", "prefer",
     "range", "x-client-info", "content-profile", "x-upsert", "x-signature"
   ];
@@ -32,7 +32,7 @@ module.exports = async function handler(req, res) {
 
     res.statusCode = upstream.status;
     for (const name of [
-      "content-type", "content-length", "content-range", "accept-ranges",
+      "content-type", "content-range", "accept-ranges",
       "cache-control", "etag", "last-modified", "content-disposition",
       " tus-resumable", "upload-offset", "upload-length", "location"
     ]) {
