@@ -11,7 +11,7 @@
     try { url = new URL(input instanceof Request ? input.url : input, location.href); } catch (_) { return fetch(input, init); }
     if (!upstream || url.origin !== upstream.origin) return fetch(input, init);
     const proxied = new URL("/api/supabase", location.origin);
-    proxied.searchParams.set("path", url.pathname.replace(/^\\//, ""));
+    proxied.searchParams.set("path", url.pathname.replace(/^\/+/, ""));
     url.searchParams.forEach((value, key) => proxied.searchParams.append(key, value));
     const request = input instanceof Request ? new Request(proxied, input) : proxied;
     return fetch(request, init);
@@ -36,7 +36,7 @@
       const u = new URL(value, location.href);
       if (upstream && u.origin === upstream.origin) {
         const proxy = new URL("/api/supabase", location.origin);
-        proxy.searchParams.set("path", u.pathname.replace(/^\\//, ""));
+        proxy.searchParams.set("path", u.pathname.replace(/^\/+/, ""));
         u.searchParams.forEach((value, key) => proxy.searchParams.append(key, value));
         return proxy.href;
       }
