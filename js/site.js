@@ -110,15 +110,26 @@
     };
     video.addEventListener("playing", () => video.classList.add("ready"), { once: true });
     video.addEventListener("ended", close, { once: true });
-    video.addEventListener("error", close, { once: true });
     let started = false;
+    let videoRetries = 0;
+    const retryVideo = () => {
+      if (finished) return;
+      if (videoRetries >= 2) { close(); return; }
+      videoRetries += 1;
+      started = false;
+      const source = video.querySelector("source");
+      source.src = "/api/logo-video?v=4&retry=" + videoRetries;
+      video.load();
+      window.setTimeout(startWhenBuffered, 900);
+    };
+    video.addEventListener("error", retryVideo);
     const startWhenBuffered = () => {
       if (started || finished) return;
       const ahead = video.buffered.length ? video.buffered.end(video.buffered.length - 1) - video.currentTime : 0;
       if (video.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA && ahead < 1.5) return;
       started = true;
       const play = video.play();
-      if (play && typeof play.catch === "function") play.catch(close);
+      if (play && typeof play.catch === "function") play.catch(retryVideo);
     };
     video.addEventListener("canplay", startWhenBuffered);
     video.addEventListener("progress", startWhenBuffered);
