@@ -60,7 +60,7 @@
   /** Profile photo URL: uploaded (full URL) or the bundled default (relative path). */
   function photoUrl(v) {
     if (!v) return "/assets/profile.png";
-    if (/^https?:\\/\\//.test(v)) return sameOriginSupabaseUrl(v);
+    if (/^https?:\/\//.test(v)) return sameOriginSupabaseUrl(v);
     return v.startsWith("/") ? v : "/" + v;
   }
 
