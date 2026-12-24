@@ -62,3 +62,48 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action
 .container, main, section, .card, .grid-cards, .stats-grid { min-width:0; }
 input, select, textarea, img, video, iframe { max-width:100%; }
 @supports (height:100dvh) { .immersive-viewer { max-height:100dvh; } }
+
+
+/* Premium motion: calm, deliberate transitions with reduced-motion support. */
+:root { scroll-behavior: smooth; }
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(.99);
+  filter: blur(2px);
+  transition:
+    opacity .72s cubic-bezier(.2,.7,.2,1),
+    transform .82s cubic-bezier(.2,.7,.2,1),
+    filter .72s ease;
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+.grid-cards > .reveal:nth-child(2) { transition-delay: 70ms; }
+.grid-cards > .reveal:nth-child(3) { transition-delay: 130ms; }
+.grid-cards > .reveal:nth-child(4) { transition-delay: 190ms; }
+.grid-cards > .reveal:nth-child(5) { transition-delay: 250ms; }
+.grid-cards > .reveal:nth-child(6) { transition-delay: 310ms; }
+.card, .btn, .icon-btn, .cert, .work-card, .exp-card {
+  transition-timing-function: cubic-bezier(.2,.7,.2,1);
+}
+.card:hover, .work-card:hover, .cert:hover {
+  transform: translate3d(0,-4px,0);
+}
+.connection-notice {
+  width: min(var(--container), 100% - 40px);
+  margin: 14px auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  background: var(--surface);
+  font-size: .84rem;
+}
+.connection-notice a { color: var(--accent-text); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.in { opacity: 1; transform: none; filter: none; will-change: auto; }
+  .grid-cards > .reveal { transition-delay: 0ms; }
+}
