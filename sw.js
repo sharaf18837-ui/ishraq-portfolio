@@ -28,16 +28,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (/\.(?:css|js|svg|webmanifest|webp|png|jpe?g|avif)$/.test(url.pathname)) {
+    const refresh = fetch(request).then(async (response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        await caches.open(CACHE).then((cache) => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => null);
+    event.waitUntil(refresh.then(() => undefined));
     event.respondWith((async () => {
       const cached = await caches.match(request);
-      const refresh = fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
-        }
-        return response;
-      }).catch(() => null);
-      if (cached) { event.waitUntil(refresh); return cached; }
+      if (cached) return cached;
       const fresh = await refresh;
       return fresh || new Response("This resource is temporarily unavailable.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     })());
