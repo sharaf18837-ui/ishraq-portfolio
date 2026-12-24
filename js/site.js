@@ -169,6 +169,8 @@
     // Render the portfolio identity and navigation immediately, before the
     // remote settings request. This prevents a blank header on slower networks.
     buildChrome({ name: "Ishraq Sharaf Nafi", sections: {} }, pageKey);
+    // Make navigation and the static page usable before waiting for Supabase.
+    ready();
     if (!configured || !client) {
       connectionNotice("Live content is temporarily unavailable. Showing the saved public page instead.");
       ready();
