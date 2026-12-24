@@ -35,7 +35,7 @@
     ["/contact", "Contact", "contact", "contact"]
   ];
 
-  function fullPage(title, text) {
+  function connectionNotice(message) {\n    const main = document.querySelector("main");\n    if (!main || document.querySelector(".connection-notice")) return;\n    const notice = document.createElement("div");\n    notice.className = "connection-notice";\n    notice.setAttribute("role", "status");\n    notice.innerHTML = `<span>${esc(message)}</span><a href="${esc(location.href)}">Retry</a>`;\n    main.prepend(notice);\n  }\n\n  function fullPage(title, text) {
     document.body.innerHTML = `<main class="maintenance"><div><p class="eyebrow">Ishraq Sharaf Nafi</p>
       <h1 class="h-display h-lg">${esc(title)}</h1><p class="lead" style="margin:16px auto 0">${esc(text)}</p></div></main>`;
   }
@@ -141,21 +141,21 @@
     // Render the portfolio identity and navigation immediately, before the
     // remote settings request. This prevents a blank header on slower networks.
     buildChrome({ name: "Ishraq Sharaf Nafi", sections: {} }, pageKey);
-    if (!configured || !client) { fullPage("Connection unavailable", "The website could not connect to its data service. Please refresh in a moment."); ready(); return null; }
+    if (!configured || !client) { connectionNotice("Some live portfolio content is temporarily unavailable."); ready(); return null; }
     let result;
     try {
       result = await Promise.race([
         client.from("site_settings").select("*").eq("id", 1).maybeSingle(),
-        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Site settings request timed out")), 8000))
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Site settings request timed out")), 12000))
       ]);
     } catch (err) {
       console.error("Portfolio startup failed:", err);
-      fullPage("Connection taking too long", "Please check your internet connection and refresh this page.");
+      connectionNotice("Live content is taking longer than expected. You can still browse this page and retry.");
       ready();
       return null;
     }
     const { data: s, error } = result;
-    if (error) { console.error(error); fullPage("Something went wrong", "The site could not load. Please refresh in a moment."); ready(); return null; }
+    if (error) { console.error(error); connectionNotice("Live content is temporarily unavailable. Please retry in a moment."); ready(); return null; }
     if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); ready(); return null; }
     buildChrome(s, pageKey);
     if (s.published) void trackVisit(pageKey);
