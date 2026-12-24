@@ -42,14 +42,14 @@
     const sub = [x.organization, x.role].filter(Boolean).map(esc).join(" · ");
     return `<article class="card exp-card">${logo}<div class="exp-copy">
       <h4>${esc(x.title)}${x.featured ? ' <span class="star" title="Featured">★</span>' : ""}</h4>
-      ${sub ? `<div class="sub">${sub}</div>` : ""}${x.period ? `<div class="period">${esc(x.period)}</div>` : ""}
+      ${sub ? `<div class="sub">${sub}</div>` : ""}
       ${x.description ? `<p class="prose">${esc(x.description)}</p>` : ""}</div></article>`;
   }
 
   function renderTimeline() {
     const sorted = [...items].sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
     $("#journeyCount").textContent = sorted.length + (sorted.length === 1 ? " entry" : " entries");
-    $("#expTimeline").innerHTML = sorted.map((x) => `<li class="journey-item"><span class="journey-dot" aria-hidden="true"></span><div class="journey-entry"><span class="journey-period">${esc(x.period || "Period not specified")}</span><h3>${esc(x.title)}</h3><p class="journey-meta">${esc(x.organization || x.category)}${x.role ? " · " + esc(x.role) : ""}</p>${x.description ? `<p class="journey-description">${esc(x.description)}</p>` : ""}</div></li>`).join("");
+    $("#expTimeline").innerHTML = sorted.map((x) => `<li class="journey-item"><span class="journey-dot" aria-hidden="true"></span><div class="journey-entry"><h3>${esc(x.title)}</h3><p class="journey-meta">${esc(x.organization || x.category)}${x.role ? " · " + esc(x.role) : ""}</p>${x.description ? `<p class="journey-description">${esc(x.description)}</p>` : ""}</div></li>`).join("");
   }
 
   function draw() {
