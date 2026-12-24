@@ -172,7 +172,7 @@
     if (!configured || !client) {
       connectionNotice("Live content is temporarily unavailable. Showing the saved public page instead.");
       ready();
-      return ["home", "about", "contact"].includes(pageKey) ? FALLBACK_SETTINGS : null;
+      return FALLBACK_SETTINGS;
     }
     let result;
     try {
@@ -182,12 +182,12 @@
       ]);
     } catch (err) {
       console.error("Portfolio startup failed:", err);
-      connectionNotice("Live content is taking longer than expected. You can still browse this page and retry.");
+      connectionNotice("Live content is taking longer than expected. Showing the public page shell; you can retry.");
       ready();
-      return null;
+      return FALLBACK_SETTINGS;
     }
     const { data: s, error } = result;
-    if (error) { console.error(error); connectionNotice("Live content is temporarily unavailable. Please retry in a moment."); ready(); return null; }
+    if (error) { console.error(error); connectionNotice("Live content is temporarily unavailable. Showing the public page shell."); ready(); return FALLBACK_SETTINGS; }
     if (!s) {
       connectionNotice("Live settings could not be found. Showing the public page shell.");
       ready();
