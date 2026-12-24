@@ -22,7 +22,7 @@
 .isn-opening-video{display:block;width:min(72vw,460px);height:min(72vw,460px);max-height:56svh;aspect-ratio:1/1;object-fit:contain;background:transparent;outline:0;flex:0 1 auto;transform:translateZ(0)}
 @media(max-width:600px){.isn-opening-video{width:min(78vw,340px);height:min(78vw,340px);max-height:48svh}}
 @media(min-width:1200px){.isn-opening-video{width:420px;height:420px;max-height:54vh}}
-.isn-opening-fallback{width:min(58vw,270px);height:auto;object-fit:contain;animation:splash-arrive 1.1s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 14px rgba(205,30,58,.38))}
+.isn-opening-fallback{width:min(58vw,270px);height:auto;object-fit:contain;}
 .isn-splash-out{opacity:0;visibility:hidden}
 @keyframes isn-letter-in{from{opacity:0;transform:translateY(8px);filter:brightness(.4)}to{opacity:1;transform:none;filter:brightness(1)}}
 @keyframes isn-name-in{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
