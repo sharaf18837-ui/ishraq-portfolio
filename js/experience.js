@@ -46,7 +46,14 @@
       ${x.description ? `<p class="prose">${esc(x.description)}</p>` : ""}</div></article>`;
   }
 
+  function renderTimeline() {
+    const sorted = [...items].sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
+    $("#journeyCount").textContent = sorted.length + (sorted.length === 1 ? " entry" : " entries");
+    $("#expTimeline").innerHTML = sorted.map((x) => `<li class="journey-item"><span class="journey-dot" aria-hidden="true"></span><div class="journey-entry"><span class="journey-period">${esc(x.period || "Period not specified")}</span><h3>${esc(x.title)}</h3><p class="journey-meta">${esc(x.organization || x.category)}${x.role ? " · " + esc(x.role) : ""}</p>${x.description ? `<p class="journey-description">${esc(x.description)}</p>` : ""}</div></li>`).join("");
+  }
+
   function draw() {
+    renderTimeline();
     const present = ORDER.filter((c) => items.some((x) => x.category === c));
     $("#ecats").innerHTML = [["", "All"], ...present.map((c) => [c, c])].map(([v, l]) => `<button type="button" class="chip${cat === v ? " on" : ""}" data-cat="${esc(v)}" aria-pressed="${cat === v}">${esc(l)}</button>`).join("");
     const groups = present.filter((c) => !cat || c === cat);
