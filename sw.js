@@ -1,4 +1,4 @@
-const CACHE = "ishraq-portfolio-shell-v4";
+const CACHE = "ishraq-portfolio-shell-v5";
 self.addEventListener("install", (event) => {
   // Do not fail installation if an optional page or asset is unavailable.
   event.waitUntil(self.skipWaiting());
@@ -28,14 +28,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (/\.(?:css|js|svg|webmanifest|webp|png|jpe?g|avif)$/.test(url.pathname)) {
-    event.respondWith(
-      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+    event.respondWith((async () => {
+      const cached = await caches.match(request);
+      const refresh = fetch(request).then((response) => {
         if (response.ok) {
           const copy = response.clone();
           event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
         }
         return response;
-      }))
-    );
+      }).catch(() => null);
+      if (cached) { event.waitUntil(refresh); return cached; }
+      const fresh = await refresh;
+      return fresh || new Response("This resource is temporarily unavailable.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    })());
   }
 });
