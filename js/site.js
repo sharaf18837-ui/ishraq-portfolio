@@ -27,6 +27,15 @@
   brandStyles.href = "/css/brand.css?v=20261223-performance3";
   document.head.appendChild(brandStyles);
 
+  const FALLBACK_SETTINGS = {
+    name: "Ishraq Sharaf Nafi",
+    tagline: "Personal Portfolio",
+    intro: "Achievements, experiences, education and projects.",
+    profile_image_url: "/assets/profile.png",
+    stats: [{ value: 4, suffix: "", label: "Event Wins" }, { value: 8, suffix: "", label: "Special Recognitions" }, { value: 70, suffix: "+", label: "Certificates" }],
+    sections: {}, published: true
+  };
+
   const PAGES = [
     ["/", "Home", "home", null],
     ["/achievements", "Achievements", "wall", "certificates"],
@@ -103,7 +112,7 @@
     video.addEventListener("ended", close, { once: true });
     video.addEventListener("error", close, { once: true });
     // Keep the opening video, but never let it hold the visitor on the intro screen.
-    window.setTimeout(close, 10000);
+    window.setTimeout(close, 2800);
     let started = false;
     const startWhenBuffered = () => {
       if (started || finished) return;
@@ -151,7 +160,11 @@
     // Render the portfolio identity and navigation immediately, before the
     // remote settings request. This prevents a blank header on slower networks.
     buildChrome({ name: "Ishraq Sharaf Nafi", sections: {} }, pageKey);
-    if (!configured || !client) { connectionNotice("Some live portfolio content is temporarily unavailable."); ready(); return null; }
+    if (!configured || !client) {
+      connectionNotice("Live content is temporarily unavailable. Showing the saved public page instead.");
+      ready();
+      return ["home", "about", "contact"].includes(pageKey) ? FALLBACK_SETTINGS : null;
+    }
     let result;
     try {
       result = await Promise.race([
@@ -166,7 +179,11 @@
     }
     const { data: s, error } = result;
     if (error) { console.error(error); connectionNotice("Live content is temporarily unavailable. Please retry in a moment."); ready(); return null; }
-    if (!s) { fullPage("Coming soon", "This website is being prepared. Please check back soon."); ready(); return null; }
+    if (!s) {
+      connectionNotice("Live settings could not be found. Showing the public page shell.");
+      ready();
+      return ["home", "about", "contact"].includes(pageKey) ? FALLBACK_SETTINGS : null;
+    }
     buildChrome(s, pageKey);
     if (s.published) void trackVisit(pageKey);
     document.title = `${pageKey === "home" ? "" : (PAGES.find((p) => p[2] === pageKey)?.[1] + " | ")}${s.name || "Portfolio"}`;
