@@ -4,12 +4,12 @@
   window.setTimeout(() => document.querySelector('#loader')?.classList.add('done'), 9000);
   const page = document.currentScript?.dataset.page || "home";
   const pages = {
-    home: ["/js/home.js?v=20261224-stability2", "/js/home-interactions.js?v=20261223-scroll1"],
-    achievements: ["/js/wall.js?v=20261224-stability2"],
-    experience: ["/js/experience.js?v=20261224-stability2"],
+    home: ["/js/home.js?v=20261224-stability3", "/js/home-interactions.js?v=20261223-scroll1"],
+    achievements: ["/js/wall.js?v=20261224-stability3"],
+    experience: ["/js/experience.js?v=20261224-stability3"],
     about: ["/js/about.js"],
     contact: ["/js/contact.js"],
-    vault: ["/js/treasure-vault.js?v=20261224-stability2"]
+    vault: ["/js/treasure-vault.js?v=20261224-stability3"]
   };
   function load(src, timeout) {
     return new Promise(resolve => {
@@ -27,7 +27,7 @@
     await load("/config.js");
     await load("/js/supabase.js");
     await load("/js/ui.js");
-    await load("/js/site.js?v=20261224-stability2");
+    await load("/js/site.js?v=20261224-stability3");
     for (const src of (pages[page] || [])) await load(src);
     await load("/js/pwa.js?v=20261224-cache-reset");
   })().catch(error => {
