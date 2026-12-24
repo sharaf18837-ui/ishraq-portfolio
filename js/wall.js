@@ -15,18 +15,43 @@
   const when = (c) => c.issue_date || c.created_at || "";
 
   async function load(first) {
-    const [c, a] = await Promise.all([
-      client.from("certificates").select("*").order("created_at", { ascending: false }),
-      client.from("achievements").select("*").order("featured", { ascending: false }).order("created_at", { ascending: false })
-    ]);
-    if (c.error || a.error) {
-      if (first) { $("#wskel").hidden = true; $("#wempty").hidden = false; $("#wempty").textContent = "Could not load certificates. Please refresh the page."; }
-      return;
+    try {
+      if (!client) throw new Error("Database connection is unavailable");
+      const [c, a] = await Promise.race([
+        Promise.all([
+          client.from("certificates").select("*").order("created_at", { ascending: false }),
+          client.from("achievements").select("*").order("featured", { ascending: false }).order("created_at", { ascending: false })
+        ]),
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Certificate request timed out")), 9000))
+      ]);
+      if (c.error || a.error) throw c.error || a.error;
+      const sig = JSON.stringify([c.data, a.data]);
+      if (sig === signature) return;
+      signature = sig;
+      certs = c.data || [];
+      awards = a.data || [];
+      draw();
+    } catch (error) {
+      console.warn("Achievement Wall data unavailable:", error);
+      if (first) {
+        $("#wskel").hidden = true;
+        $("#wempty").hidden = false;
+        $("#wempty").textContent = "Certificates are temporarily unavailable. Check your connection and retry.";
+        if (!$("#wemptyRetry")) {
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.id = "wemptyRetry";
+          retry.className = "btn btn-sm";
+          retry.textContent = "Retry";
+          retry.addEventListener("click", () => {
+            $("#wempty").hidden = true;
+            $("#wskel").hidden = false;
+            load(true);
+          });
+          $("#wempty").append(" ", retry);
+        }
+      }
     }
-    const sig = JSON.stringify([c.data, a.data]);
-    if (sig === signature) return;           // nothing changed: do not redraw
-    signature = sig; certs = c.data; awards = a.data;
-    draw();
   }
 
   function drawChips() {
