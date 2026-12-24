@@ -130,3 +130,23 @@ dialog.viewer.immersive-viewer::backdrop { background: rgba(0,0,0,.94); backdrop
 .footer { border-top: 1px solid var(--border); padding: 32px 0 44px; color: var(--muted); font-size: 0.9rem; margin-top: 40px; }
 .footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .footer a:hover { color: var(--text); }
+
+/* Journey timeline, smart certificate filters and selected work */
+.journey-panel { margin-bottom:30px; padding:clamp(20px,3vw,32px); }
+.journey-heading { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:22px; }
+.journey-heading .eyebrow { margin-bottom:8px; }
+.journey-heading h2 { font-size:clamp(1.35rem,3vw,1.8rem); }
+.journey-count { color:var(--muted); font-size:.82rem; white-space:nowrap; }
+.journey-timeline { list-style:none; margin:0; padding:0 0 0 18px; border-left:1px solid var(--border-strong); display:grid; gap:18px; }
+.journey-item { position:relative; padding-left:16px; min-width:0; }
+.journey-dot { position:absolute; left:-24px; top:7px; width:11px; height:11px; border-radius:50%; background:var(--accent); border:2px solid var(--bg-2); box-shadow:0 0 0 1px var(--accent); }
+.journey-entry { min-width:0; }
+.journey-period { color:var(--accent-text); font-size:.78rem; letter-spacing:.04em; }
+.journey-entry h3 { margin:3px 0; font-family:var(--font-display); font-size:1.18rem; font-weight:500; overflow-wrap:anywhere; }
+.journey-meta,.journey-description { margin:0; color:var(--muted); font-size:.9rem; overflow-wrap:anywhere; }
+.journey-description { margin-top:5px; }
+.cert-extra-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0 16px; }
+.work-card h3 { margin:12px 0 6px; font-family:var(--font-display); font-size:1.35rem; font-weight:500; letter-spacing:-.01em; text-transform:none; color:var(--text); overflow-wrap:anywhere; }
+.work-meta,.work-description { margin:0; color:var(--muted); font-size:.92rem; overflow-wrap:anywhere; }
+.work-description { margin-top:10px; }
+@media (max-width:600px) { .cert-tools,.cert-extra-tools { grid-template-columns:1fr; } .journey-heading { align-items:flex-start; flex-direction:column; gap:6px; } .journey-panel { padding:18px; } }
