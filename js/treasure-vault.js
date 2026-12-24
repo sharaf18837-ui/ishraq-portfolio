@@ -19,5 +19,21 @@
     quoteEl.animate?.([{opacity:.25,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],{duration:320,easing:"ease-out"});
   }
   button.addEventListener("click",nextQuote);
+  document.getElementById("copyVault").addEventListener("click",async()=>{
+    const text=quoteEl.textContent;
+    try {
+      if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);window.UI.toast("Thought copied");return;}
+      const field=document.createElement("textarea");field.value=text;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+      const ok=document.execCommand("copy");field.remove();window.UI.toast(ok?"Thought copied":"Copy is unavailable in this browser.");
+    } catch(_){window.UI.toast("Copy is unavailable in this browser.");}
+  });
+  document.getElementById("shareVault").addEventListener("click",async()=>{
+    const payload={title:"A thought from Ishraq's Treasure Vault",text:quoteEl.textContent,url:location.href};
+    try {
+      if(navigator.share){await navigator.share(payload);return;}
+      if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(payload.text+"\\n"+payload.url);window.UI.toast("Thought and link copied");return;}
+      window.UI.toast("Use the Copy thought button to share this quote.");
+    } catch(err){if(err?.name!=="AbortError")window.UI.toast("Sharing is unavailable in this browser.");}
+  });
   window.Site.ready();
 })().catch(e=>{console.error("Treasure Vault failed:",e);document.getElementById("loader")?.classList.add("done");});
