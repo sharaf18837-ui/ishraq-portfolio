@@ -95,52 +95,89 @@
     splash.setAttribute("role", "presentation");
     splash.innerHTML = `<div class="isn-opening-frame">
       <video class="isn-opening-video" muted playsinline preload="auto">
-        <source src="/api/logo-video?v=4" type="video/mp4">
+        <source src="/api/logo-video?v=5" type="video/mp4">
       </video>
       <div class="isn-opening-caption"><span>ISHRAQ SHARAF NAFI</span><i>PERSONAL PORTFOLIO</i></div>
     </div>`;
     document.body.appendChild(splash);
     const video = splash.querySelector("video");
     let finished = false;
+    let started = false;
+    let retries = 0;
+    let objectUrl = null;
     const close = () => {
       if (finished) return;
       finished = true;
       splash.classList.add("isn-splash-out");
-      window.setTimeout(() => splash.remove(), 850);
+      window.setTimeout(() => {
+        splash.remove();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+      }, 850);
     };
     video.addEventListener("playing", () => video.classList.add("ready"), { once: true });
     video.addEventListener("ended", close, { once: true });
-    let started = false;
-    let videoRetries = 0;
-    const retryVideo = () => {
-      if (finished) return;
-      if (videoRetries >= 2) { close(); return; }
-      videoRetries += 1;
-      started = false;
-      const source = video.querySelector("source");
-      source.src = "/api/logo-video?v=4&retry=" + videoRetries;
-      video.load();
-      window.setTimeout(startWhenBuffered, 900);
-    };
-    video.addEventListener("error", retryVideo);
-    const startWhenBuffered = () => {
-      if (started || finished) return;
-      const ahead = video.buffered.length ? video.buffered.end(video.buffered.length - 1) - video.currentTime : 0;
-      if (video.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA && ahead < 1.5) return;
-      started = true;
-      const play = video.play();
-      if (play && typeof play.catch === "function") play.catch(retryVideo);
-    };
-    video.addEventListener("canplay", startWhenBuffered);
-    video.addEventListener("progress", startWhenBuffered);
-    video.addEventListener("canplaythrough", startWhenBuffered, { once: true });
-    window.setTimeout(() => {
-      if (!started && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+
+    // Download and buffer the complete original video before playback. This
+    // prevents mid-animation stalls on slower mobile and desktop connections.
+    const playBuffered = async () => {
+      try {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 20000);
+        const response = await fetch("/api/logo-video?v=5", {
+          cache: "force-cache",
+          signal: controller.signal
+        });
+        window.clearTimeout(timeout);
+        if (!response.ok) throw new Error("Logo video request failed: " + response.status);
+        const blob = await response.blob();
+        if (finished) return;
+        if (!blob.size) throw new Error("Logo video is empty");
+        objectUrl = URL.createObjectURL(blob);
+        video.src = objectUrl;
+        video.load();
+        await new Promise((resolve, reject) => {
+          if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return resolve();
+          const onReady = () => { cleanup(); resolve(); };
+          const onError = () => { cleanup(); reject(new Error("Logo video could not be decoded")); };
+          const cleanup = () => {
+            video.removeEventListener("canplaythrough", onReady);
+            video.removeEventListener("error", onError);
+          };
+          video.addEventListener("canplaythrough", onReady, { once: true });
+          video.addEventListener("error", onError, { once: true });
+          window.setTimeout(() => { cleanup(); reject(new Error("Logo video decode timed out")); }, 10000);
+        });
+        if (finished) return;
         started = true;
-        const play = video.play();
-        if (play && typeof play.catch === "function") play.catch(close);
+        await video.play();
+      } catch (error) {
+        console.warn("Buffered logo playback unavailable:", error);
+        if (finished || started) return;
+        // Fallback to the browser's native streaming player if blob buffering
+        // is blocked by a browser or an interrupted connection.
+        retries += 1;
+        video.src = "/api/logo-video?v=5&stream=" + retries;
+        video.load();
+        const fallbackTimer = window.setTimeout(() => {
+          if (finished) return;
+          if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA && !started) {
+            started = true;
+            video.play().catch(close);
+          } else if (!started) close();
+        }, 9000);
+        video.addEventListener("canplay", () => {
+          if (finished || started) return;
+          started = true;
+          window.clearTimeout(fallbackTimer);
+          video.play().catch(close);
+        }, { once: true });
+        video.addEventListener("error", close, { once: true });
       }
-    }, 4500);
+    };
+
+    // A generous guard avoids a permanently covering splash on failed networks.
+    window.setTimeout(() => { if (!started) close(); }, 30000);
+    playBuffered();
   }
 
   async function trackVisit(pageKey) {
