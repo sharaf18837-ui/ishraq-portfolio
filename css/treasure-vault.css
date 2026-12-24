@@ -2,3 +2,12 @@
 .vault-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:12px; }
 .vault-actions .btn { min-width:128px; }
 @media(max-width:420px) { .vault-actions { width:100%; } .vault-actions .btn { flex:1 1 120px; } }
+
+.vault-quiz{width:min(100%,760px);padding:clamp(24px,5vw,48px);border:1px solid rgba(190,28,55,.28);border-radius:20px;background:rgba(255,255,255,.025)}
+.quiz-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted,#aaa);font-size:.7rem;letter-spacing:.12em}
+.quiz-progress{height:4px;background:rgba(255,255,255,.09);border-radius:9px;margin:18px 0 28px;overflow:hidden}.quiz-progress span{display:block;height:100%;width:20%;background:#c43c55;transition:width .25s ease}
+.quiz-category{font-size:.7rem;letter-spacing:.18em;color:#c77a87;margin:22px 0 10px}.quiz-question{font-size:clamp(1.15rem,3vw,1.55rem);line-height:1.45;margin:0 0 22px;font-weight:500}
+.quiz-options{display:grid;gap:10px}.quiz-option{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:14px 16px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;background:rgba(255,255,255,.025);color:var(--text,#eee);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}.quiz-option:hover:not(:disabled){border-color:rgba(210,80,105,.65);background:rgba(190,28,55,.08)}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option-letter{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:8px;background:rgba(255,255,255,.07);font-size:.78rem;color:#d98b99}.quiz-option.is-correct{border-color:#398c69;background:rgba(57,140,105,.12)}.quiz-option.is-wrong{border-color:#a84958;background:rgba(168,73,88,.1)}
+.quiz-feedback{min-height:44px;margin:16px 0;color:var(--muted,#bbb);font-size:.9rem;line-height:1.55}.vault-quiz>.btn{margin-top:4px}.vault-quiz>.btn:disabled{opacity:.45;cursor:not-allowed}
+.vault-result{gap:8px}.vault-result[hidden],.vault-quiz[hidden]{display:none}.vault-result-message{max-width:560px;color:var(--muted,#bbb);line-height:1.65}.vault-result blockquote{margin:18px auto}.vault-result .vault-actions{margin:8px 0 18px}
+@media(max-width:520px){.quiz-topline{font-size:.62rem}.vault-quiz{border-radius:16px}.quiz-option{padding:13px 12px}}
