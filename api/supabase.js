@@ -28,6 +28,7 @@ module.exports = async function handler(req, res) {
     const hasBody = method !== "GET" && method !== "HEAD";
     const upstream = await fetch(upstreamUrl, {
       method, headers, body: hasBody ? req : undefined,
+      signal: AbortSignal.timeout(10000),
       ...(hasBody ? { duplex: "half" } : {})
     });
     res.statusCode = upstream.status;
@@ -46,7 +47,7 @@ module.exports = async function handler(req, res) {
     res.end();
   } catch (error) {
     console.error("Supabase proxy failed:", error);
-    if (!res.headersSent) res.statusCode = 502;
-    res.end("Data service temporarily unavailable");
+    if (!res.headersSent) res.statusCode = error?.name === "TimeoutError" ? 504 : 502;
+    res.end(error?.name === "TimeoutError" ? "Data service timed out. Please retry." : "Data service temporarily unavailable");
   }
 };
