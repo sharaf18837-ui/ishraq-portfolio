@@ -20,12 +20,15 @@
   }
 
   function organizationLogos() {
-    const logos = new Map();
+    // Only use logos verified from an organisation's own site or its official Wikimedia Commons file.
+    const logos = new Map([
+      ["ingenious community", "https://ingeniouscommunity.net/logo-gold-sm.webp"],
+      ["wikimedia bangladesh", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Wikimedia_Bangladesh_logo_-_vertical.svg/1280px-Wikimedia_Bangladesh_logo_-_vertical.svg.png"]
+    ]);
+    // Admin-uploaded files take priority and are reused for every matching organisation entry.
     items.forEach((item) => {
       const key = organizationKey(item.organization);
-      if (key && item.image_path && !logos.has(key)) {
-        logos.set(key, fileUrl("site", item.image_path));
-      }
+      if (key && item.image_path) logos.set(key, fileUrl("site", item.image_path));
     });
     return logos;
   }
@@ -50,6 +53,14 @@
     const logos = organizationLogos();
     $("#expList").innerHTML = groups.map((g) => `<h2 class="h-display group-title">${esc(g)}</h2><div class="exp-list">${items.filter((x) => x.category === g).map((x) => card(x, logos)).join("")}</div>`).join("")
       || '<p class="empty">Experience entries will appear here.</p>';
+    $("#expList").querySelectorAll(".exp-logo-slot img").forEach((img) => {
+      img.addEventListener("error", () => {
+        const slot = img.parentElement;
+        slot.classList.add("exp-logo-empty");
+        slot.setAttribute("aria-label", "Organisation logo placeholder");
+        slot.innerHTML = "<span>LOGO</span>";
+      }, { once: true });
+    });
   }
 
   $("#ecats").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; draw(); } });
