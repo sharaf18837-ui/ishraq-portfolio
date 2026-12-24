@@ -15,10 +15,29 @@
     signature = sig; items = data; draw();
   }
 
-  function card(x) {
-    const img = x.image_path ? `<img class="logo" loading="lazy" src="${esc(fileUrl("site", x.image_path))}" alt="">` : "";
+  function organizationKey(value) {
+    return String(value || "").trim().toLocaleLowerCase().replace(/\\s+/g, " ");
+  }
+
+  function organizationLogos() {
+    const logos = new Map();
+    items.forEach((item) => {
+      const key = organizationKey(item.organization);
+      if (key && item.image_path && !logos.has(key)) {
+        logos.set(key, fileUrl("site", item.image_path));
+      }
+    });
+    return logos;
+  }
+
+  function card(x, logos) {
+    const key = organizationKey(x.organization);
+    const logoUrl = (key && logos.get(key)) || (x.image_path ? fileUrl("site", x.image_path) : "");
+    const logo = logoUrl
+      ? `<div class="exp-logo-slot"><img loading="lazy" decoding="async" src="${esc(logoUrl)}" alt="${esc(x.organization || x.title)} logo"></div>`
+      : `<div class="exp-logo-slot exp-logo-empty" role="img" aria-label="Organisation logo placeholder"><span>LOGO</span></div>`;
     const sub = [x.organization, x.role].filter(Boolean).map(esc).join(" · ");
-    return `<article class="card exp-card">${img}<div>
+    return `<article class="card exp-card">${logo}<div class="exp-copy">
       <h4>${esc(x.title)}${x.featured ? ' <span class="star" title="Featured">★</span>' : ""}</h4>
       ${sub ? `<div class="sub">${sub}</div>` : ""}${x.period ? `<div class="period">${esc(x.period)}</div>` : ""}
       ${x.description ? `<p class="prose">${esc(x.description)}</p>` : ""}</div></article>`;
@@ -28,7 +47,8 @@
     const present = ORDER.filter((c) => items.some((x) => x.category === c));
     $("#ecats").innerHTML = [["", "All"], ...present.map((c) => [c, c])].map(([v, l]) => `<button type="button" class="chip${cat === v ? " on" : ""}" data-cat="${esc(v)}" aria-pressed="${cat === v}">${esc(l)}</button>`).join("");
     const groups = present.filter((c) => !cat || c === cat);
-    $("#expList").innerHTML = groups.map((g) => `<h2 class="h-display group-title">${esc(g)}</h2><div class="exp-list">${items.filter((x) => x.category === g).map(card).join("")}</div>`).join("")
+    const logos = organizationLogos();
+    $("#expList").innerHTML = groups.map((g) => `<h2 class="h-display group-title">${esc(g)}</h2><div class="exp-list">${items.filter((x) => x.category === g).map((x) => card(x, logos)).join("")}</div>`).join("")
       || '<p class="empty">Experience entries will appear here.</p>';
   }
 
