@@ -17,14 +17,18 @@
     const method = (init?.method || request.method || "GET").toUpperCase();
     const retryable = method === "GET" || method === "HEAD";
     let response;
-    for (let attempt = 0; attempt < (retryable ? 3 : 1); attempt++) {
+    const attempts = retryable ? 2 : 1;
+    for (let attempt = 0; attempt < attempts; attempt++) {
       try {
-        response = await fetch(request, init);
-        if (!retryable || ![502, 503, 504].includes(response.status) || attempt === 2) return response;
+        const requestInit = retryable
+          ? { ...(init || {}), signal: AbortSignal.timeout(7000) }
+          : init;
+        response = await fetch(request, requestInit);
+        if (!retryable || ![502, 503, 504].includes(response.status) || attempt === attempts - 1) return response;
       } catch (error) {
-        if (!retryable || attempt === 2) throw error;
+        if (!retryable || attempt === attempts - 1) throw error;
       }
-      await new Promise(resolve => setTimeout(resolve, 350 * (attempt + 1)));
+      await new Promise(resolve => setTimeout(resolve, 250));
     }
     return response;
   };
