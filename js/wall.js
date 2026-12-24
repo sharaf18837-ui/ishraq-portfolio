@@ -7,7 +7,7 @@
   if (!s) return;
 
   const PAGE = 24;
-  const state = { q: "", cat: "", sort: "new" };
+  const state = { q: "", cat: "", sort: "new", org: "", year: "" };
   let certs = [], awards = [], shown = PAGE, signature = "", visibleCerts = [], activeIndex = -1;
 
   const isPdf = (c) => c.file_type === "pdf" || /\.pdf$/i.test(c.file_path || "");
@@ -33,6 +33,11 @@
     const cats = [...new Set(certs.map((c) => c.category).filter(Boolean))];
     const chips = [["", "All"], ["__featured", "★ Featured"], ...cats.map((x) => [x, x])];
     $("#wcats").innerHTML = chips.map(([v, l]) => `<button type="button" class="chip${state.cat === v ? " on" : ""}" data-cat="${esc(v)}" aria-pressed="${state.cat === v}">${esc(l)}</button>`).join("");
+    const orgs = [...new Set(certs.map((c) => (c.organization || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const years = [...new Set(certs.map((c) => (c.issue_date || "").slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))].sort((a, b) => b.localeCompare(a));
+    $("#worg").innerHTML = '<option value="">All organisations</option>' + orgs.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+    $("#wyear").innerHTML = '<option value="">All years</option>' + years.map((y) => `<option value="${esc(y)}">${esc(y)}</option>`).join("");
+    $("#worg").value = state.org; $("#wyear").value = state.year;
   }
 
   function draw() {
@@ -46,6 +51,8 @@
     const q = state.q.toLowerCase();
     const list = certs.filter((c) => {
       if (state.cat === "__featured" ? !c.featured : state.cat && c.category !== state.cat) return false;
+      if (state.org && (c.organization || "").trim() !== state.org) return false;
+      if (state.year && !(c.issue_date || "").startsWith(state.year)) return false;
       return !q || `${c.title} ${c.organization || ""} ${c.description || ""} ${c.category}`.toLowerCase().includes(q);
     }).sort((x, y) => (state.sort === "old" ? 1 : -1) * (when(x) < when(y) ? -1 : 1));
 
@@ -62,6 +69,8 @@
   /* ---- Controls ---- */
   $("#wq").addEventListener("input", (e) => { state.q = e.target.value.trim(); shown = PAGE; draw(); });
   $("#wsort").addEventListener("change", (e) => { state.sort = e.target.value; draw(); });
+  $("#worg").addEventListener("change", (e) => { state.org = e.target.value; shown = PAGE; draw(); });
+  $("#wyear").addEventListener("change", (e) => { state.year = e.target.value; shown = PAGE; draw(); });
   $("#wcats").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) { state.cat = b.dataset.cat; shown = PAGE; draw(); } });
   $("#wmore").addEventListener("click", () => { shown += PAGE; draw(); });
 
