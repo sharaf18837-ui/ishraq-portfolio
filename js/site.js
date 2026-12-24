@@ -1,6 +1,6 @@
 // Shared page bootstrap for every public page.
 (function () {
-  const { $, initTheme, initMenu, initReveal, initToTop } = window.UI;
+  const { $, toast, initTheme, initMenu, initReveal, initToTop } = window.UI;
   const { client, configured, esc } = window.DB;
 
   // Never leave visitors behind an infinite loading screen on slow mobile networks.
@@ -50,11 +50,24 @@
       <a href="/" class="brand brand-logo" aria-label="Ishraq Sharaf Nafi home"><img src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="Ishraq Sharaf Nafi"></a>
       <ul class="nav-links" id="navLinks">${links}</ul>
       <div class="nav-actions">
+        <button class="icon-btn" id="shareSite" type="button" aria-label="Share this portfolio" title="Share this portfolio">↗</button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark theme">◐</button>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span class="bars"><i></i><i></i><i></i></span></button>
       </div></div></header>`;
     $("#siteFooter").innerHTML = `<footer class="footer"><div class="container"><a class="footer-brand brand-logo" href="/" aria-label="Back to home"><img src="/assets/isn-logo-transparent.webp?v=20261222-transparent2" alt="Ishraq Sharaf Nafi"></a><span>© ${new Date().getFullYear()} ${esc(name)}</span><a href="/admin">Admin</a></div></footer>`;
     initTheme(); initMenu();
+    $("#shareSite")?.addEventListener("click", async () => {
+      const payload = { title: document.title || name + " | Portfolio", text: "Explore " + name + "'s portfolio.", url: location.href };
+      try {
+        if (navigator.share) { await navigator.share(payload); return; }
+        if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(payload.url); toast("Portfolio link copied"); return; }
+        const field = document.createElement("textarea");
+        field.value = payload.url; field.setAttribute("readonly", ""); field.style.position = "fixed"; field.style.opacity = "0";
+        document.body.appendChild(field); field.select();
+        const copied = document.execCommand("copy"); field.remove();
+        toast(copied ? "Portfolio link copied" : "Copy the page link from your browser.");
+      } catch (err) { if (err?.name !== "AbortError") toast("Share unavailable. Copy the page link from your browser."); }
+    });
   }
 
   function brandedOpening() {
