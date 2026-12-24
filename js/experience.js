@@ -91,6 +91,7 @@
   }
 
   $("#ecats").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; draw(); } });
+  $("#expList").innerHTML = '<p class="empty">Loading experience...</p>';
   await load(true);
   Site.ready();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
