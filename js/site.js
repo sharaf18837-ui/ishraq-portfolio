@@ -191,7 +191,7 @@
     if (!s) {
       connectionNotice("Live settings could not be found. Showing the public page shell.");
       ready();
-      return ["home", "about", "contact"].includes(pageKey) ? FALLBACK_SETTINGS : null;
+      return FALLBACK_SETTINGS;
     }
     buildChrome(s, pageKey);
     if (s.published) void trackVisit(pageKey);
