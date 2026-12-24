@@ -110,21 +110,7 @@
     };
     video.addEventListener("playing", () => video.classList.add("ready"), { once: true });
     video.addEventListener("ended", close, { once: true });
-    let fallbackShown = false;
-    const showFallback = () => {
-      if (finished || fallbackShown) return;
-      fallbackShown = true;
-      video.remove();
-      const logo = document.createElement("img");
-      logo.className = "isn-opening-fallback";
-      logo.src = "/assets/isn-logo-transparent.webp";
-      logo.alt = "Ishraq Sharaf Nafi";
-      splash.querySelector(".isn-opening-frame").prepend(logo);
-      window.setTimeout(close, 2600);
-    };
-    video.addEventListener("error", showFallback, { once: true });
-    // Use the animated logo artwork if video delivery or autoplay fails.
-    window.setTimeout(() => { if (!started) showFallback(); }, 4200);
+    video.addEventListener("error", close, { once: true });
     let started = false;
     const startWhenBuffered = () => {
       if (started || finished) return;
@@ -132,7 +118,7 @@
       if (video.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA && ahead < 1.5) return;
       started = true;
       const play = video.play();
-      if (play && typeof play.catch === "function") play.catch(showFallback);
+      if (play && typeof play.catch === "function") play.catch(close);
     };
     video.addEventListener("canplay", startWhenBuffered);
     video.addEventListener("progress", startWhenBuffered);
@@ -141,7 +127,7 @@
       if (!started && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
         started = true;
         const play = video.play();
-        if (play && typeof play.catch === "function") play.catch(showFallback);
+        if (play && typeof play.catch === "function") play.catch(close);
       }
     }, 4500);
   }
