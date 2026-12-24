@@ -9,10 +9,30 @@
   let items = [], cat = "", signature = "";
 
   async function load(first) {
-    const { data, error } = await client.from("experiences").select("*").order("sort_order").order("created_at", { ascending: false });
-    if (error) { if (first) $("#expList").innerHTML = '<p class="empty">Could not load this page. Please refresh.</p>'; return; }
-    const sig = JSON.stringify(data); if (sig === signature) return;
-    signature = sig; items = data; draw();
+    try {
+      if (!client) throw new Error("Database connection is unavailable");
+      const { data, error } = await Promise.race([
+        client.from("experiences").select("*").order("sort_order").order("created_at", { ascending: false }),
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Experience request timed out")), 9000))
+      ]);
+      if (error) throw error;
+      const sig = JSON.stringify(data || []);
+      if (sig === signature) return;
+      signature = sig;
+      items = data || [];
+      draw();
+    } catch (err) {
+      console.warn("Experience data unavailable:", err);
+      if (first) {
+        $("#expList").innerHTML = '<p class="empty">Experience details are temporarily unavailable. Please check your connection and retry.</p>';
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "btn btn-sm";
+        retry.textContent = "Retry";
+        retry.addEventListener("click", () => load(true));
+        $("#expList").append(" ", retry);
+      }
+    }
   }
 
   function organizationKey(value) {
