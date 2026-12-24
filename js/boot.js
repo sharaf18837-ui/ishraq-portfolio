@@ -1,5 +1,7 @@
 // Resilient public-page loader: never let a third-party SDK keep the site blank.
 (function () {
+  // Reveal the static HTML shell even if a mobile browser stalls during script startup.
+  window.setTimeout(() => document.querySelector('#loader')?.classList.add('done'), 9000);
   const page = document.currentScript?.dataset.page || "home";
   const pages = {
     home: ["/js/home.js?v=20261224-universal1", "/js/home-interactions.js?v=20261223-scroll1"],
