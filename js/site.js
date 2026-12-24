@@ -35,7 +35,17 @@
     ["/contact", "Contact", "contact", "contact"]
   ];
 
-  function connectionNotice(message) {\n    const main = document.querySelector("main");\n    if (!main || document.querySelector(".connection-notice")) return;\n    const notice = document.createElement("div");\n    notice.className = "connection-notice";\n    notice.setAttribute("role", "status");\n    notice.innerHTML = `<span>${esc(message)}</span><a href="${esc(location.href)}">Retry</a>`;\n    main.prepend(notice);\n  }\n\n  function fullPage(title, text) {
+  function connectionNotice(message) {
+    const main = document.querySelector("main");
+    if (!main || document.querySelector(".connection-notice")) return;
+    const notice = document.createElement("div");
+    notice.className = "connection-notice";
+    notice.setAttribute("role", "status");
+    notice.innerHTML = `<span>${esc(message)}</span><a href="${esc(location.href)}">Retry</a>`;
+    main.prepend(notice);
+  }
+
+  function fullPage(title, text) {
     document.body.innerHTML = `<main class="maintenance"><div><p class="eyebrow">Ishraq Sharaf Nafi</p>
       <h1 class="h-display h-lg">${esc(title)}</h1><p class="lead" style="margin:16px auto 0">${esc(text)}</p></div></main>`;
   }
