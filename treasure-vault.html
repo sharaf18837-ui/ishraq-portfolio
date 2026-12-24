@@ -18,16 +18,28 @@
   <div class="ambient" aria-hidden="true"></div>
   <div id="siteHeader"></div>
   <main>
-    <section class="page-head"><div class="container reveal"><p class="eyebrow">A little something hidden</p><h1 class="h-display h-lg">Treasure Vault</h1><p class="lead">A fresh thought for the next step of your journey.</p></div></section>
+    <section class="page-head"><div class="container reveal"><p class="eyebrow">A little something hidden</p><h1 class="h-display h-lg">Treasure Vault</h1><p class="lead">Answer five quick GK and IQ questions to unlock a little surprise.</p></div></section>
     <section class="section tight"><div class="container vault-wrap">
-      <div class="vault-card" aria-live="polite">
+      <section class="vault-quiz card" id="vaultQuiz" aria-labelledby="quizTitle">
+        <div class="quiz-topline"><span class="vault-kicker">THE TREASURE CHALLENGE</span><span id="quizProgress">QUESTION 1 OF 5</span></div>
+        <div class="quiz-progress" aria-hidden="true"><span id="quizProgressBar"></span></div>
+        <h2 class="h-display" id="quizTitle">A little test of curiosity</h2>
+        <p class="quiz-category" id="quizCategory">GENERAL KNOWLEDGE</p>
+        <h3 id="quizQuestion" class="quiz-question"></h3>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+        <button class="btn btn-primary" id="quizNext" type="button" disabled>Next question <span aria-hidden="true">→</span></button>
+      </section>
+      <section class="vault-card vault-result" id="vaultResult" hidden aria-live="polite">
         <div class="vault-mark" aria-hidden="true">✦</div>
-        <p class="vault-kicker">YOUR DAILY SPARK</p>
-        <blockquote id="vaultQuote">The best journeys begin with one honest step.</blockquote>
+        <p class="vault-kicker">TREASURE UNLOCKED</p>
+        <h2 class="h-display" id="vaultCongrats">Congratulations!</h2>
+        <p class="vault-result-message" id="vaultResultMessage"></p>
+        <blockquote id="vaultQuote"></blockquote>
         <p class="vault-index" id="vaultIndex">A thought from the vault</p>
-        <button class="btn btn-primary" id="openVault" type="button">Open a new treasure <span aria-hidden="true">↗</span></button><div class="vault-actions"><button class="btn btn-sm" id="copyVault" type="button">Copy thought</button><button class="btn btn-sm" id="shareVault" type="button">Share thought</button></div>
-        <p class="vault-note">100 original thoughts · A different one each time, until the collection resets.</p>
-      </div>
+        <div class="vault-actions"><button class="btn btn-sm" id="copyVault" type="button">Copy thought</button><button class="btn btn-sm" id="shareVault" type="button">Share thought</button></div>
+        <button class="btn btn-primary" id="restartVault" type="button">Try again <span aria-hidden="true">↻</span></button>
+      </section>
       <a class="vault-back" href="/">← Back to portfolio</a>
     </div></section>
   </main>
