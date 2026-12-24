@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
     }
     res.statusCode = upstream.status;
     res.setHeader("Content-Type", "video/mp4");
-    res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800");
+    res.setHeader("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");
     for (const key of ["content-length", "content-range", "accept-ranges"]) {
       const value = upstream.headers.get(key);
       if (value) res.setHeader(key, value);
@@ -20,7 +20,9 @@ module.exports = async function handler(req, res) {
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      res.write(Buffer.from(value));
+      if (!res.write(Buffer.from(value))) {
+        await new Promise(resolve => res.once("drain", resolve));
+      }
     }
     res.end();
   } catch (error) {
