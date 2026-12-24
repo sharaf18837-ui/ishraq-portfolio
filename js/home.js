@@ -25,18 +25,19 @@
   });
 
   /* ---- Data (one round trip each, in parallel) ---- */
-  let countRes = { count: 0 }, datesRes = { data: [] }, achRes = { data: [] }, certRes = { data: [] };
+  let countRes = { count: 0 }, datesRes = { data: [] }, achRes = { data: [] }, certRes = { data: [] }, worksRes = { data: [] };
   try {
     const results = await Promise.race([
       Promise.all([
         client.from("certificates").select("id", { count: "exact", head: true }),
         client.from("certificates").select("id,title,issue_date").not("issue_date", "is", null),
         client.from("achievements").select("id,title,description,created_at").eq("featured", true).order("created_at", { ascending: false }).limit(6),
-        client.from("certificates").select("id,title,organization,file_type,file_path,created_at").eq("featured", true).order("created_at", { ascending: false }).limit(6)
+        client.from("certificates").select("id,title,organization,file_type,file_path,created_at").eq("featured", true).order("created_at", { ascending: false }).limit(6),
+        client.from("experiences").select("id,title,organization,role,description,period,category").eq("category", "Projects").eq("featured", true).order("sort_order").limit(4)
       ]),
       new Promise((_, reject) => window.setTimeout(() => reject(new Error("Portfolio content request timed out")), 9000))
     ]);
-    [countRes, datesRes, achRes, certRes] = results;
+    [countRes, datesRes, achRes, certRes, worksRes] = results;
   } catch (err) {
     console.warn("Optional portfolio content unavailable:", err);
   }
@@ -119,6 +120,9 @@
     return `<a class="card cert-mini reveal" href="/achievements"><div class="thumb">${pdf ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" src="${esc(fileUrl("certificates", c.file_path))}" alt="${esc(c.title)}">`}</div><div class="info"><b>${esc(c.title)}</b><small>${esc(c.organization || "")}</small></div></a>`;
   }).join("");
   $("#featSec").hidden = !(featAch.length || featCert.length);
+  const works = worksRes.data || [];
+  $("#featuredWorks").innerHTML = works.map((w) => `<article class="card work-card reveal"><span class="tag">${esc(w.category || "Project")}</span><h3>${esc(w.title)}</h3>${w.organization ? `<p class="work-meta">${esc(w.organization)}${w.role ? " · " + esc(w.role) : ""}</p>` : ""}${w.period ? `<small class="muted">${esc(w.period)}</small>` : ""}${w.description ? `<p class="prose work-description">${esc(w.description)}</p>` : ""}</article>`).join("");
+  $("#worksSec").hidden = !works.length;
 
   Site.ready();
 })().catch((err) => { console.error("Home page failed:", err); document.querySelector("#loader")?.classList.add("done"); document.querySelector(".isn-splash")?.remove(); });
