@@ -16,7 +16,7 @@
   }
 
   function organizationKey(value) {
-    return String(value || "").trim().toLocaleLowerCase().replace(/\\s+/g, " ");
+    return String(value || "").trim().toLocaleLowerCase().replace(/\s+/g, " ");
   }
 
   function organizationLogos() {
