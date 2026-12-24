@@ -303,9 +303,11 @@
         <div class="field"><label>Role</label><input class="input" name="role" maxlength="200" value="${esc(x.role || "")}"></div></div>
       <div class="field"><label>Date or duration (e.g. 2024 – Present)</label><input class="input" name="period" maxlength="100" value="${esc(x.period || "")}"></div>
       <div class="field"><label>Description</label><textarea class="textarea" name="desc" maxlength="2000">${esc(x.description || "")}</textarea></div>
-      <div class="field"><label>Image or logo (optional, JPG/PNG/WebP, up to 5 MB)</label>
-        ${x.image_path ? `<img class="preview" src="${esc(fileUrl("site", x.image_path))}" alt=""><label class="check"><input type="checkbox" name="rmimg"> Remove current image</label>` : ""}
-        <input class="input" type="file" name="img" accept="image/jpeg,image/png,image/webp"></div>
+      <div class="field"><label>Organisation logo (optional, JPG/PNG/WebP, up to 5 MB)</label>
+        <div class="exp-logo-edit-preview">${x.image_path ? `<img src="${esc(fileUrl("site", x.image_path))}" alt="Current organisation logo">` : `<span>LOGO</span>`}</div>
+        ${x.image_path ? `<label class="check"><input type="checkbox" name="rmimg"> Remove current logo</label>` : ""}
+        <input class="input" type="file" name="img" accept="image/jpeg,image/png,image/webp">
+        <small class="hint">One uploaded logo will also appear on other entries for the same organisation.</small></div>
       <div class="two"><label class="check"><input type="checkbox" name="feat" ${x.featured ? "checked" : ""}> Featured</label>
         <div class="field"><label>Order (1 shows first)</label><input class="input" type="number" name="order" value="${x.sort_order}"></div></div>
       <div class="row-actions"><button class="btn btn-primary" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button></div>
