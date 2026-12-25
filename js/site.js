@@ -116,6 +116,7 @@
     };
     video.addEventListener("playing", () => video.classList.add("ready"), { once: true });
     video.addEventListener("ended", close, { once: true });
+    video.addEventListener("error", close, { once: true });
 
     // Download and buffer the complete original video before playback. This
     // prevents mid-animation stalls on slower mobile and desktop connections.
@@ -175,8 +176,9 @@
       }
     };
 
-    // A generous guard avoids a permanently covering splash on failed networks.
-    window.setTimeout(() => { if (!started) close(); }, 30000);
+    // Absolute failsafe: close even if playback starts but never emits "ended".
+    // The full video is allowed to finish normally; this only prevents an infinite overlay.
+    window.setTimeout(close, 30000);
     playBuffered();
   }
 
