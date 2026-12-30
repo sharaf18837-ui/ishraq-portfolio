@@ -53,7 +53,7 @@
     $("#wcount").textContent = `${list.length} certificate${list.length === 1 ? "" : "s"}`;
     $("#wempty").hidden = list.length > 0; $("#wempty").textContent = "No certificates found.";
     $("#gallery").innerHTML = list.slice(0, shown).map((c) => `<button type="button" class="card cert" data-id="${esc(c.id)}">
-      <div class="thumb protected-cert" style="position:relative;overflow:hidden">${isPdf(c) ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" decoding="async" draggable="false" src="${esc(urlOf(c))}" alt="${esc(c.title)}">`}<span class="cert-watermark" style="position:absolute;right:10px;bottom:10px;display:inline-block;padding:5px 8px;border-radius:5px;background:rgba(0,0,0,.48);font-size:10px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.78);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;z-index:4" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>
+      <div class="thumb protected-cert" style="position:relative;overflow:hidden">${isPdf(c) ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" decoding="async" draggable="false" src="${esc(urlOf(c))}" alt="${esc(c.title)}">`}<span class="cert-watermark" aria-hidden="true"><img src="/assets/isn-logo-transparent.webp?v=20261230" alt=""></span></div>
       <div class="info"><b>${esc(c.title)}</b><small>${esc(c.organization || "")}${c.issue_date ? " · " + esc(c.issue_date) : ""}</small>
       <span class="tag">${esc(c.category)}</span>${c.featured ? ' <span class="star" title="Featured">★</span>' : ""}</div></button>`).join("");
     $("#wmore").hidden = list.length <= shown;
@@ -75,8 +75,8 @@
     $("#vPrev").disabled = activeIndex <= 0;
     $("#vNext").disabled = activeIndex >= visibleCerts.length - 1;
     $("#vBody").innerHTML = `${isPdf(c)
-      ? `<div class="protected-cert immersive-document pdf-preview"><iframe src="${url}#toolbar=0&navpanes=0" title="Certificate preview"></iframe><span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>`
-      : `<div class="protected-cert immersive-document image-preview"><img draggable="false" decoding="async" fetchpriority="high" src="${url}" alt="${esc(c.title)}"><span class="cert-watermark" aria-hidden="true">ISHRAQ SHARAF NAFI · PREVIEW</span></div>`}
+      ? `<div class="protected-cert immersive-document pdf-preview"><iframe src="${url}#toolbar=0&navpanes=0" title="Certificate preview"></iframe><span class="cert-watermark" aria-hidden="true"><img src="/assets/isn-logo-transparent.webp?v=20261230" alt=""></span></div>`
+      : `<div class="protected-cert immersive-document image-preview"><img draggable="false" decoding="async" fetchpriority="high" src="${url}" alt="${esc(c.title)}"><span class="cert-watermark" aria-hidden="true"><img src="/assets/isn-logo-transparent.webp?v=20261230" alt=""></span></div>`}
       <div class="viewer-caption">
         <h2 class="h-display">${esc(c.title)}</h2>
         <p>${esc(c.organization || "")}${c.issue_date ? " · " + esc(c.issue_date) : ""} · ${esc(c.category)}</p>
