@@ -121,6 +121,7 @@
   const positionFeaturedMarks = () => {
     document.querySelectorAll("#featCert .cert-watermark").forEach((mark) => {
       const host = mark.parentElement, img = host.querySelector(":scope > img"), box = host.getBoundingClientRect();
+      if (img && !img.complete) img.addEventListener("load", positionFeaturedMarks, { once: true });
       if (!box.width || !box.height) return;
       let left = 0, top = 0, width = box.width, height = box.height;
       if (img && img.naturalWidth && img.naturalHeight) {
