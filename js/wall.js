@@ -53,11 +53,32 @@
     $("#wcount").textContent = `${list.length} certificate${list.length === 1 ? "" : "s"}`;
     $("#wempty").hidden = list.length > 0; $("#wempty").textContent = "No certificates found.";
     $("#gallery").innerHTML = list.slice(0, shown).map((c) => `<button type="button" class="card cert" data-id="${esc(c.id)}">
-      <div class="thumb protected-cert" style="position:relative;overflow:hidden">${isPdf(c) ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" decoding="async" draggable="false" src="${esc(urlOf(c))}" alt="${esc(c.title)}">`}<span class="cert-watermark" aria-hidden="true"><img src="/assets/isn-logo-transparent.webp?v=20261230" alt=""></span></div>
+      <div class="thumb protected-cert" style="position:relative;overflow:hidden">${isPdf(c) ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" decoding="async" draggable="false" src="${esc(urlOf(c))}" alt="${esc(c.title)}">`}<span class="cert-watermark" aria-hidden="true">© - Ishraq Sharaf Nafi</span></div>
       <div class="info"><b>${esc(c.title)}</b><small>${esc(c.organization || "")}${c.issue_date ? " · " + esc(c.issue_date) : ""}</small>
       <span class="tag">${esc(c.category)}</span>${c.featured ? ' <span class="star" title="Featured">★</span>' : ""}</div></button>`).join("");
     $("#wmore").hidden = list.length <= shown;
+    requestAnimationFrame(() => positionCertificateMarks($("#gallery")));
   }
+
+  function positionCertificateMarks(root) {
+    root.querySelectorAll(".cert-watermark").forEach((mark) => {
+      const host = mark.parentElement, img = host.querySelector(":scope > img"), box = host.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      let left = 0, top = 0, width = box.width, height = box.height;
+      if (img && img.naturalWidth && img.naturalHeight) {
+        if (host.classList.contains("thumb")) {
+          const scale = Math.min(box.width / img.naturalWidth, box.height / img.naturalHeight);
+          width = img.naturalWidth * scale; height = img.naturalHeight * scale;
+          left = (box.width - width) / 2; top = (box.height - height) / 2;
+        } else {
+          const r = img.getBoundingClientRect();
+          left = r.left - box.left; top = r.top - box.top; width = r.width; height = r.height;
+        }
+      }
+      Object.assign(mark.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+    });
+  }
+  window.addEventListener("resize", () => positionCertificateMarks(document));
 
   /* ---- Controls ---- */
   $("#wq").addEventListener("input", (e) => { state.q = e.target.value.trim(); shown = PAGE; draw(); });
@@ -75,14 +96,15 @@
     $("#vPrev").disabled = activeIndex <= 0;
     $("#vNext").disabled = activeIndex >= visibleCerts.length - 1;
     $("#vBody").innerHTML = `${isPdf(c)
-      ? `<div class="protected-cert immersive-document pdf-preview"><iframe src="${url}#toolbar=0&navpanes=0" title="Certificate preview"></iframe><span class="cert-watermark" aria-hidden="true"><img src="/assets/isn-logo-transparent.webp?v=20261230" alt=""></span></div>`
-      : `<div class="protected-cert immersive-document image-preview"><img draggable="false" decoding="async" fetchpriority="high" src="${url}" alt="${esc(c.title)}"><span class="cert-watermark" aria-hidden="true"><img src="/assets/isn-logo-transparent.webp?v=20261230" alt=""></span></div>`}
+      ? `<div class="protected-cert immersive-document pdf-preview"><iframe src="${url}#toolbar=0&navpanes=0" title="Certificate preview"></iframe><span class="cert-watermark" aria-hidden="true">© - Ishraq Sharaf Nafi</span></div>`
+      : `<div class="protected-cert immersive-document image-preview"><img draggable="false" decoding="async" fetchpriority="high" src="${url}" alt="${esc(c.title)}"><span class="cert-watermark" aria-hidden="true">© - Ishraq Sharaf Nafi</span></div>`}
       <div class="viewer-caption">
         <h2 class="h-display">${esc(c.title)}</h2>
         <p>${esc(c.organization || "")}${c.issue_date ? " · " + esc(c.issue_date) : ""} · ${esc(c.category)}</p>
         ${c.description ? `<div class="prose">${esc(c.description)}</div>` : ""}
         <small>Preview only · Please do not copy or redistribute.</small>
       </div>`;
+    requestAnimationFrame(() => positionCertificateMarks($("#vBody")));
   };
   const openViewer = (id) => {
     activeIndex = visibleCerts.findIndex((c) => String(c.id) === String(id));

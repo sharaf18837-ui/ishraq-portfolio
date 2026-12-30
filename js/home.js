@@ -116,8 +116,23 @@
   $("#featAch").innerHTML = featAch.map((a) => `<article class="card ach-card reveal"><h4>${esc(a.title)}</h4>${a.description ? `<p>${esc(a.description)}</p>` : ""}</article>`).join("");
   $("#featCert").innerHTML = featCert.map((c) => {
     const pdf = c.file_type === "pdf";
-    return `<a class="card cert-mini reveal" href="/achievements"><div class="thumb certificate-protected">${pdf ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" src="${esc(fileUrl("certificates", c.file_path))}" alt="${esc(c.title)}">`}<span class="cert-watermark" aria-hidden="true"><img src="/assets/isn-logo-transparent.webp?v=20261230" alt=""></span></div><div class="info"><b>${esc(c.title)}</b><small>${esc(c.organization || "")}</small></div></a>`;
+    return `<a class="card cert-mini reveal" href="/achievements"><div class="thumb certificate-protected">${pdf ? '<div class="pdf-badge">PDF</div>' : `<img loading="lazy" src="${esc(fileUrl("certificates", c.file_path))}" alt="${esc(c.title)}">`}<span class="cert-watermark" aria-hidden="true">© - Ishraq Sharaf Nafi</span></div><div class="info"><b>${esc(c.title)}</b><small>${esc(c.organization || "")}</small></div></a>`;
   }).join("");
+  const positionFeaturedMarks = () => {
+    document.querySelectorAll("#featCert .cert-watermark").forEach((mark) => {
+      const host = mark.parentElement, img = host.querySelector(":scope > img"), box = host.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      let left = 0, top = 0, width = box.width, height = box.height;
+      if (img && img.naturalWidth && img.naturalHeight) {
+        const scale = Math.min(box.width / img.naturalWidth, box.height / img.naturalHeight);
+        width = img.naturalWidth * scale; height = img.naturalHeight * scale;
+        left = (box.width - width) / 2; top = (box.height - height) / 2;
+      }
+      Object.assign(mark.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+    });
+  };
+  requestAnimationFrame(positionFeaturedMarks);
+  window.addEventListener("resize", positionFeaturedMarks);
   $("#featSec").hidden = !(featAch.length || featCert.length);
 
   Site.ready();
